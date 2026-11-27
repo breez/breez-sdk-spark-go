@@ -873,6 +873,15 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_breez_sdk_spark_checksum_method_breezsdk_fetch_htlc_payments()
+		})
+		if checksum != 34914 {
+			// If this happens try cleaning and rebuilding your project
+			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_breezsdk_fetch_htlc_payments: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_breezsdk_fetch_lightning_send_status()
 		})
 		if checksum != 52698 {
@@ -3758,6 +3767,10 @@ type BreezSdkInterface interface {
 	// current fees.
 	FetchClaimDepositQuote(request FetchClaimDepositQuoteRequest) (FetchClaimDepositQuoteResponse, error)
 	FetchConversionLimits(request FetchConversionLimitsRequest) (FetchConversionLimitsResponse, error)
+	// Fetches the payments locked to a payment hash from the Spark operators, without reading
+	// the local payment history. Covers Spark HTLC payments and Lightning payments this wallet
+	// sent or received.
+	FetchHtlcPayments(request FetchHtlcPaymentsRequest) (FetchHtlcPaymentsResponse, error)
 	// Fetches the status of this wallet's Lightning payment of a Bolt11 invoice from the Spark
 	// operators, without reading the local payment history. A payment made by a direct Spark
 	// transfer to the invoice's Spark address is not covered.
@@ -4929,6 +4942,44 @@ func (_self *BreezSdk) FetchConversionLimits(request FetchConversionLimitsReques
 		},
 		C.uniffi_breez_sdk_spark_fn_method_breezsdk_fetch_conversion_limits(
 			_pointer, FfiConverterFetchConversionLimitsRequestINSTANCE.Lower(request)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_breez_sdk_spark_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_breez_sdk_spark_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Fetches the payments locked to a payment hash from the Spark operators, without reading
+// the local payment history. Covers Spark HTLC payments and Lightning payments this wallet
+// sent or received.
+func (_self *BreezSdk) FetchHtlcPayments(request FetchHtlcPaymentsRequest) (FetchHtlcPaymentsResponse, error) {
+	_pointer := _self.ffiObject.incrementPointer("*BreezSdk")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[SdkError](
+		FfiConverterSdkErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) RustBufferI {
+			res := C.ffi_breez_sdk_spark_rust_future_complete_rust_buffer(handle, status)
+			return GoRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi RustBufferI) FetchHtlcPaymentsResponse {
+			return FfiConverterFetchHtlcPaymentsResponseINSTANCE.Lift(ffi)
+		},
+		C.uniffi_breez_sdk_spark_fn_method_breezsdk_fetch_htlc_payments(
+			_pointer, FfiConverterFetchHtlcPaymentsRequestINSTANCE.Lower(request)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_breez_sdk_spark_rust_future_poll_rust_buffer(handle, continuation, data)
@@ -19154,9 +19205,13 @@ type BridgeRoutePair struct {
 	Source BridgeRoutePairSide
 	// What the recipient receives.
 	Destination BridgeRoutePairSide
-	// Bounds on what the payer pays, in `source` base units. Unset when the
-	// provider publishes none.
+	// Bounds on what the payer pays, in `source` base units. On a route
+	// paying Bitcoin on-chain, the minimum is what must reach the recipient.
+	// Unset when the provider publishes none.
 	Limits *CrossChainRouteLimits
+	// The side whose base units [`CreateBridgeRequest::amount`] is in, per
+	// its `decimals`.
+	AmountSide BridgeAmountSide
 }
 
 func (r *BridgeRoutePair) Destroy() {
@@ -19164,6 +19219,7 @@ func (r *BridgeRoutePair) Destroy() {
 	FfiDestroyerBridgeRoutePairSide{}.Destroy(r.Source)
 	FfiDestroyerBridgeRoutePairSide{}.Destroy(r.Destination)
 	FfiDestroyerOptionalCrossChainRouteLimits{}.Destroy(r.Limits)
+	FfiDestroyerBridgeAmountSide{}.Destroy(r.AmountSide)
 }
 
 type FfiConverterBridgeRoutePair struct{}
@@ -19180,6 +19236,7 @@ func (c FfiConverterBridgeRoutePair) Read(reader io.Reader) BridgeRoutePair {
 		FfiConverterBridgeRoutePairSideINSTANCE.Read(reader),
 		FfiConverterBridgeRoutePairSideINSTANCE.Read(reader),
 		FfiConverterOptionalCrossChainRouteLimitsINSTANCE.Read(reader),
+		FfiConverterBridgeAmountSideINSTANCE.Read(reader),
 	}
 }
 
@@ -19196,6 +19253,7 @@ func (c FfiConverterBridgeRoutePair) Write(writer io.Writer, value BridgeRoutePa
 	FfiConverterBridgeRoutePairSideINSTANCE.Write(writer, value.Source)
 	FfiConverterBridgeRoutePairSideINSTANCE.Write(writer, value.Destination)
 	FfiConverterOptionalCrossChainRouteLimitsINSTANCE.Write(writer, value.Limits)
+	FfiConverterBridgeAmountSideINSTANCE.Write(writer, value.AmountSide)
 }
 
 type FfiDestroyerBridgeRoutePair struct{}
@@ -19206,14 +19264,16 @@ func (_ FfiDestroyerBridgeRoutePair) Destroy(value BridgeRoutePair) {
 
 // One side of a [`BridgeRoutePair`].
 type BridgeRoutePairSide struct {
-	// `"spark"`, `"lightning"`, or another chain, e.g. `"base"` or `"tron"`.
+	// `"spark"`, `"lightning"`, `"bitcoin"`, or another chain, e.g. `"base"`
+	// or `"tron"`.
 	Chain string
-	// EVM `chainId` as a decimal string. Unset on chains without one.
+	// The provider's id for the chain: the EVM `chainId` as a decimal string,
+	// or an id such as `"xrp:mainnet"` elsewhere. Unset when it gives none.
 	ChainId *string
-	// Asset symbol, e.g. `"USDC"`, `"USDT"`, `"BTC"` or `"USDB"`.
+	// Asset symbol, e.g. `"USDC"`, `"USDT"`, `"BTC"`, `"USDB"` or `"ETH"`.
 	Asset string
 	// Token contract or mint address, or the token identifier on Spark.
-	// Unset for Bitcoin.
+	// Unset for Bitcoin and for a chain's native coin.
 	ContractAddress *string
 	Decimals        uint8
 }
@@ -20147,10 +20207,15 @@ func (_ FfiDestroyerClaimDepositResponse) Destroy(value ClaimDepositResponse) {
 
 type ClaimHtlcPaymentRequest struct {
 	Preimage string
+	// The ID of the payment to claim. When set, the claim fails unless the claimable HTLC
+	// with the preimage's payment hash is this payment. A payment hash can be reused once
+	// an earlier HTLC locked to it was returned.
+	TransferId *string
 }
 
 func (r *ClaimHtlcPaymentRequest) Destroy() {
 	FfiDestroyerString{}.Destroy(r.Preimage)
+	FfiDestroyerOptionalString{}.Destroy(r.TransferId)
 }
 
 type FfiConverterClaimHtlcPaymentRequest struct{}
@@ -20164,6 +20229,7 @@ func (c FfiConverterClaimHtlcPaymentRequest) Lift(rb RustBufferI) ClaimHtlcPayme
 func (c FfiConverterClaimHtlcPaymentRequest) Read(reader io.Reader) ClaimHtlcPaymentRequest {
 	return ClaimHtlcPaymentRequest{
 		FfiConverterStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 	}
 }
 
@@ -20177,6 +20243,7 @@ func (c FfiConverterClaimHtlcPaymentRequest) LowerExternal(value ClaimHtlcPaymen
 
 func (c FfiConverterClaimHtlcPaymentRequest) Write(writer io.Writer, value ClaimHtlcPaymentRequest) {
 	FfiConverterStringINSTANCE.Write(writer, value.Preimage)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.TransferId)
 }
 
 type FfiDestroyerClaimHtlcPaymentRequest struct{}
@@ -21316,10 +21383,11 @@ type CreateBridgeRequest struct {
 	// A route from [`BridgingClient::get_routes`](super::BridgingClient::get_routes)
 	// for this recipient.
 	Route BridgeRoutePair
-	// Amount in stablecoin base units: the destination asset when the
-	// recipient is paid in a stablecoin, the source asset otherwise, per that
-	// side's `decimals`. At parity this is the USD value: `1_000_000` is 1
-	// USDC at 6 decimals.
+	// Amount in the base units of the route's `amount_side`, per its
+	// `decimals`: the recipient's stablecoin when they are paid in one,
+	// otherwise what the payer pays (sats over Lightning, or their
+	// stablecoin). A stablecoin amount at parity is the USD value:
+	// `1_000_000` is 1 USDC at 6 decimals.
 	Amount u128
 	// The payer's address on the source chain, where the deposit is refunded
 	// if the recipient can't be paid. Required to pay a Lightning address or
@@ -21888,13 +21956,15 @@ type CrossChainReceiveInfo struct {
 	DepositAmount u128
 	// Amount the receiver will see, net of provider fees, in
 	// destination-asset base units. Sats when receiving BTC, token base
-	// units when receiving a Spark token (e.g. USDB), or stablecoin base
-	// units when the receiver is on another chain. The final delivered
-	// amount may move within the slippage tolerance.
+	// units when receiving a Spark token (e.g. USDB), or the stablecoin's or
+	// native coin's base units (e.g. wei for ETH) when the receiver is on
+	// another chain. The final delivered amount may move within the slippage
+	// tolerance.
 	ExpectedReceivedAmount u128
 	// Symbol of the asset `expected_received_amount` is denominated in, as
 	// the provider reports it: `"BTC"` for sats, a Spark token symbol (e.g.
-	// `"USDB"`), or the stablecoin when the receiver is on another chain.
+	// `"USDB"`), or the stablecoin or native coin (e.g. `"ETH"`) when the
+	// receiver is on another chain.
 	DestinationAsset string
 	// Spark token identifier when the destination is a Spark token. Absent
 	// otherwise.
@@ -24549,6 +24619,89 @@ func (_ FfiDestroyerFetchConversionLimitsResponse) Destroy(value FetchConversion
 	value.Destroy()
 }
 
+type FetchHtlcPaymentsRequest struct {
+	// The hex-encoded payment hash to look up
+	PaymentHash string
+}
+
+func (r *FetchHtlcPaymentsRequest) Destroy() {
+	FfiDestroyerString{}.Destroy(r.PaymentHash)
+}
+
+type FfiConverterFetchHtlcPaymentsRequest struct{}
+
+var FfiConverterFetchHtlcPaymentsRequestINSTANCE = FfiConverterFetchHtlcPaymentsRequest{}
+
+func (c FfiConverterFetchHtlcPaymentsRequest) Lift(rb RustBufferI) FetchHtlcPaymentsRequest {
+	return LiftFromRustBuffer[FetchHtlcPaymentsRequest](c, rb)
+}
+
+func (c FfiConverterFetchHtlcPaymentsRequest) Read(reader io.Reader) FetchHtlcPaymentsRequest {
+	return FetchHtlcPaymentsRequest{
+		FfiConverterStringINSTANCE.Read(reader),
+	}
+}
+
+func (c FfiConverterFetchHtlcPaymentsRequest) Lower(value FetchHtlcPaymentsRequest) C.RustBuffer {
+	return LowerIntoRustBuffer[FetchHtlcPaymentsRequest](c, value)
+}
+
+func (c FfiConverterFetchHtlcPaymentsRequest) LowerExternal(value FetchHtlcPaymentsRequest) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[FetchHtlcPaymentsRequest](c, value))
+}
+
+func (c FfiConverterFetchHtlcPaymentsRequest) Write(writer io.Writer, value FetchHtlcPaymentsRequest) {
+	FfiConverterStringINSTANCE.Write(writer, value.PaymentHash)
+}
+
+type FfiDestroyerFetchHtlcPaymentsRequest struct{}
+
+func (_ FfiDestroyerFetchHtlcPaymentsRequest) Destroy(value FetchHtlcPaymentsRequest) {
+	value.Destroy()
+}
+
+type FetchHtlcPaymentsResponse struct {
+	// The payments this wallet sent or received that are locked to the payment hash, newest
+	// first. Claimed and returned ones are included.
+	Payments []HtlcPayment
+}
+
+func (r *FetchHtlcPaymentsResponse) Destroy() {
+	FfiDestroyerSequenceHtlcPayment{}.Destroy(r.Payments)
+}
+
+type FfiConverterFetchHtlcPaymentsResponse struct{}
+
+var FfiConverterFetchHtlcPaymentsResponseINSTANCE = FfiConverterFetchHtlcPaymentsResponse{}
+
+func (c FfiConverterFetchHtlcPaymentsResponse) Lift(rb RustBufferI) FetchHtlcPaymentsResponse {
+	return LiftFromRustBuffer[FetchHtlcPaymentsResponse](c, rb)
+}
+
+func (c FfiConverterFetchHtlcPaymentsResponse) Read(reader io.Reader) FetchHtlcPaymentsResponse {
+	return FetchHtlcPaymentsResponse{
+		FfiConverterSequenceHtlcPaymentINSTANCE.Read(reader),
+	}
+}
+
+func (c FfiConverterFetchHtlcPaymentsResponse) Lower(value FetchHtlcPaymentsResponse) C.RustBuffer {
+	return LowerIntoRustBuffer[FetchHtlcPaymentsResponse](c, value)
+}
+
+func (c FfiConverterFetchHtlcPaymentsResponse) LowerExternal(value FetchHtlcPaymentsResponse) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[FetchHtlcPaymentsResponse](c, value))
+}
+
+func (c FfiConverterFetchHtlcPaymentsResponse) Write(writer io.Writer, value FetchHtlcPaymentsResponse) {
+	FfiConverterSequenceHtlcPaymentINSTANCE.Write(writer, value.Payments)
+}
+
+type FfiDestroyerFetchHtlcPaymentsResponse struct{}
+
+func (_ FfiDestroyerFetchHtlcPaymentsResponse) Destroy(value FetchHtlcPaymentsResponse) {
+	value.Destroy()
+}
+
 type FetchLightningSendStatusRequest struct {
 	// The Bolt11 invoice to look up
 	Invoice string
@@ -24770,7 +24923,8 @@ func (_ FfiDestroyerFreezeIssuerTokenResponse) Destroy(value FreezeIssuerTokenRe
 
 type GetBridgeRoutesRequest struct {
 	// Who to pay: a Spark address, a Lightning address (a Cash App
-	// `$cashtag` included), or an EVM/Solana/Tron address or URI.
+	// `$cashtag` included), a Bitcoin address or BIP21 URI, an
+	// EVM/Solana/Tron address or URI, or an XRP or Zcash transparent address.
 	Recipient string
 }
 
@@ -25345,6 +25499,66 @@ func (c FfiConverterHashedMessageBytes) Write(writer io.Writer, value HashedMess
 type FfiDestroyerHashedMessageBytes struct{}
 
 func (_ FfiDestroyerHashedMessageBytes) Destroy(value HashedMessageBytes) {
+	value.Destroy()
+}
+
+// A payment locked to a payment hash, as the Spark operators report it.
+type HtlcPayment struct {
+	// The payment ID, the same one the payment list uses
+	Id          string
+	PaymentType PaymentType
+	// The amount the HTLC locks. For a Lightning send this includes the fee.
+	AmountSats uint64
+	// When the HTLC was created, as a unix timestamp in seconds
+	Timestamp   uint64
+	HtlcDetails SparkHtlcDetails
+}
+
+func (r *HtlcPayment) Destroy() {
+	FfiDestroyerString{}.Destroy(r.Id)
+	FfiDestroyerPaymentType{}.Destroy(r.PaymentType)
+	FfiDestroyerUint64{}.Destroy(r.AmountSats)
+	FfiDestroyerUint64{}.Destroy(r.Timestamp)
+	FfiDestroyerSparkHtlcDetails{}.Destroy(r.HtlcDetails)
+}
+
+type FfiConverterHtlcPayment struct{}
+
+var FfiConverterHtlcPaymentINSTANCE = FfiConverterHtlcPayment{}
+
+func (c FfiConverterHtlcPayment) Lift(rb RustBufferI) HtlcPayment {
+	return LiftFromRustBuffer[HtlcPayment](c, rb)
+}
+
+func (c FfiConverterHtlcPayment) Read(reader io.Reader) HtlcPayment {
+	return HtlcPayment{
+		FfiConverterStringINSTANCE.Read(reader),
+		FfiConverterPaymentTypeINSTANCE.Read(reader),
+		FfiConverterUint64INSTANCE.Read(reader),
+		FfiConverterUint64INSTANCE.Read(reader),
+		FfiConverterSparkHtlcDetailsINSTANCE.Read(reader),
+	}
+}
+
+func (c FfiConverterHtlcPayment) Lower(value HtlcPayment) C.RustBuffer {
+	return LowerIntoRustBuffer[HtlcPayment](c, value)
+}
+
+func (c FfiConverterHtlcPayment) LowerExternal(value HtlcPayment) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[HtlcPayment](c, value))
+}
+
+func (c FfiConverterHtlcPayment) Write(writer io.Writer, value HtlcPayment) {
+	FfiConverterStringINSTANCE.Write(writer, value.Id)
+	FfiConverterPaymentTypeINSTANCE.Write(writer, value.PaymentType)
+	FfiConverterUint64INSTANCE.Write(writer, value.AmountSats)
+	FfiConverterUint64INSTANCE.Write(writer, value.Timestamp)
+	FfiConverterSparkHtlcDetailsINSTANCE.Write(writer, value.HtlcDetails)
+}
+
+type FfiDestroyerHtlcPayment struct{}
+
+func (_ FfiDestroyerHtlcPayment) Destroy(value HtlcPayment) {
 	value.Destroy()
 }
 
@@ -34452,14 +34666,54 @@ type FfiDestroyerBitcoinNetwork struct{}
 func (_ FfiDestroyerBitcoinNetwork) Destroy(value BitcoinNetwork) {
 }
 
+// The side of a [`BridgeRoutePair`] whose base units an amount is in.
+type BridgeAmountSide uint
+
+const (
+	// What the payer pays.
+	BridgeAmountSideSource BridgeAmountSide = 1
+	// What the recipient receives.
+	BridgeAmountSideDestination BridgeAmountSide = 2
+)
+
+type FfiConverterBridgeAmountSide struct{}
+
+var FfiConverterBridgeAmountSideINSTANCE = FfiConverterBridgeAmountSide{}
+
+func (c FfiConverterBridgeAmountSide) Lift(rb RustBufferI) BridgeAmountSide {
+	return LiftFromRustBuffer[BridgeAmountSide](c, rb)
+}
+
+func (c FfiConverterBridgeAmountSide) Lower(value BridgeAmountSide) C.RustBuffer {
+	return LowerIntoRustBuffer[BridgeAmountSide](c, value)
+}
+
+func (c FfiConverterBridgeAmountSide) LowerExternal(value BridgeAmountSide) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[BridgeAmountSide](c, value))
+}
+func (FfiConverterBridgeAmountSide) Read(reader io.Reader) BridgeAmountSide {
+	id := readInt32(reader)
+	return BridgeAmountSide(id)
+}
+
+func (FfiConverterBridgeAmountSide) Write(writer io.Writer, value BridgeAmountSide) {
+	writeInt32(writer, int32(value))
+}
+
+type FfiDestroyerBridgeAmountSide struct{}
+
+func (_ FfiDestroyerBridgeAmountSide) Destroy(value BridgeAmountSide) {
+}
+
 // Where a bridge is in its lifecycle.
 type BridgeStatus uint
 
 const (
-	// The bridge was created, and the payer hasn't paid yet. A bridge from
-	// Cash App becomes `Expired` once it can no longer be paid. Other unpaid
-	// bridges stay `Created` after their `expires_at`, and a late deposit on
-	// another chain may still be accepted at a new price.
+	// The bridge was created, and the provider hasn't registered a payment
+	// yet. A payment over Lightning can take several minutes to register. A
+	// bridge from Cash App becomes `Expired` once it can no longer be paid.
+	// Other unpaid bridges stay `Created` after their `expires_at`, and a
+	// late deposit on another chain may still be accepted at a new price.
 	BridgeStatusCreated BridgeStatus = 1
 	// The provider is processing the payment, from confirming the deposit to
 	// paying the recipient. `provider_status` gives the stage.
@@ -36133,6 +36387,8 @@ const (
 	CrossChainAddressFamilyEvm    CrossChainAddressFamily = 1
 	CrossChainAddressFamilySolana CrossChainAddressFamily = 2
 	CrossChainAddressFamilyTron   CrossChainAddressFamily = 3
+	CrossChainAddressFamilyXrp    CrossChainAddressFamily = 4
+	CrossChainAddressFamilyZcash  CrossChainAddressFamily = 5
 )
 
 type FfiConverterCrossChainAddressFamily struct{}
@@ -50078,6 +50334,53 @@ type FfiDestroyerSequenceFiatCurrency struct{}
 func (FfiDestroyerSequenceFiatCurrency) Destroy(sequence []FiatCurrency) {
 	for _, value := range sequence {
 		FfiDestroyerFiatCurrency{}.Destroy(value)
+	}
+}
+
+type FfiConverterSequenceHtlcPayment struct{}
+
+var FfiConverterSequenceHtlcPaymentINSTANCE = FfiConverterSequenceHtlcPayment{}
+
+func (c FfiConverterSequenceHtlcPayment) Lift(rb RustBufferI) []HtlcPayment {
+	return LiftFromRustBuffer[[]HtlcPayment](c, rb)
+}
+
+func (c FfiConverterSequenceHtlcPayment) Read(reader io.Reader) []HtlcPayment {
+	length := readInt32(reader)
+	if length == 0 {
+		return nil
+	}
+	result := make([]HtlcPayment, 0, length)
+	for i := int32(0); i < length; i++ {
+		result = append(result, FfiConverterHtlcPaymentINSTANCE.Read(reader))
+	}
+	return result
+}
+
+func (c FfiConverterSequenceHtlcPayment) Lower(value []HtlcPayment) C.RustBuffer {
+	return LowerIntoRustBuffer[[]HtlcPayment](c, value)
+}
+
+func (c FfiConverterSequenceHtlcPayment) LowerExternal(value []HtlcPayment) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[[]HtlcPayment](c, value))
+}
+
+func (c FfiConverterSequenceHtlcPayment) Write(writer io.Writer, value []HtlcPayment) {
+	if len(value) > math.MaxInt32 {
+		panic("[]HtlcPayment is too large to fit into Int32")
+	}
+
+	writeInt32(writer, int32(len(value)))
+	for _, item := range value {
+		FfiConverterHtlcPaymentINSTANCE.Write(writer, item)
+	}
+}
+
+type FfiDestroyerSequenceHtlcPayment struct{}
+
+func (FfiDestroyerSequenceHtlcPayment) Destroy(sequence []HtlcPayment) {
+	for _, value := range sequence {
+		FfiDestroyerHtlcPayment{}.Destroy(value)
 	}
 }
 
