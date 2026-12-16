@@ -515,7 +515,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_func_get_spark_status()
 		})
-		if checksum != 51200 {
+		if checksum != 60876 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_func_get_spark_status: UniFFI API checksum mismatch")
 		}
@@ -524,7 +524,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_func_init_logging()
 		})
-		if checksum != 8518 {
+		if checksum != 46046 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_func_init_logging: UniFFI API checksum mismatch")
 		}
@@ -749,7 +749,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_breezsdk_buy_bitcoin()
 		})
-		if checksum != 6211 {
+		if checksum != 27794 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_breezsdk_buy_bitcoin: UniFFI API checksum mismatch")
 		}
@@ -758,7 +758,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_breezsdk_check_lightning_address_available()
 		})
-		if checksum != 3632 {
+		if checksum != 51173 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_breezsdk_check_lightning_address_available: UniFFI API checksum mismatch")
 		}
@@ -839,7 +839,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_breezsdk_disconnect()
 		})
-		if checksum != 20026 {
+		if checksum != 50578 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_breezsdk_disconnect: UniFFI API checksum mismatch")
 		}
@@ -1208,7 +1208,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_breezsdk_refund_pending_conversions()
 		})
-		if checksum != 11342 {
+		if checksum != 60293 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_breezsdk_refund_pending_conversions: UniFFI API checksum mismatch")
 		}
@@ -1487,7 +1487,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_externalsparksigner_is_remote()
 		})
-		if checksum != 25651 {
+		if checksum != 57871 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_externalsparksigner_is_remote: UniFFI API checksum mismatch")
 		}
@@ -1496,7 +1496,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_externalsparksigner_supports_adaptor_v2()
 		})
-		if checksum != 56510 {
+		if checksum != 54437 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_externalsparksigner_supports_adaptor_v2: UniFFI API checksum mismatch")
 		}
@@ -1748,7 +1748,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_prfprovider_derive_seeds()
 		})
-		if checksum != 18550 {
+		if checksum != 8179 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_prfprovider_derive_seeds: UniFFI API checksum mismatch")
 		}
@@ -1865,7 +1865,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_sdkbuilder_with_mysql_backend()
 		})
-		if checksum != 20878 {
+		if checksum != 6447 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_sdkbuilder_with_mysql_backend: UniFFI API checksum mismatch")
 		}
@@ -1883,7 +1883,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_sdkbuilder_with_postgres_backend()
 		})
-		if checksum != 61824 {
+		if checksum != 45561 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_sdkbuilder_with_postgres_backend: UniFFI API checksum mismatch")
 		}
@@ -1982,7 +1982,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_storage_list_payments()
 		})
-		if checksum != 51078 {
+		if checksum != 20293 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_storage_list_payments: UniFFI API checksum mismatch")
 		}
@@ -2315,7 +2315,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_breez_sdk_spark_checksum_method_tokenissuer_mint_issuer_token()
 		})
-		if checksum != 36459 {
+		if checksum != 39019 {
 			// If this happens try cleaning and rebuilding your project
 			panic("breez_sdk_spark: uniffi_breez_sdk_spark_checksum_method_tokenissuer_mint_issuer_token: UniFFI API checksum mismatch")
 		}
@@ -3696,13 +3696,15 @@ type BreezSdkInterface interface {
 	// - [`BuyBitcoinRequest::Moonpay`]: Fiat-to-Bitcoin, delivered to an
 	// on-chain deposit address or as USDC on Solana (see [`MoonpayDelivery`]).
 	// - [`BuyBitcoinRequest::CashApp`]: Lightning invoice + `cash.app` deep link (mainnet only).
+	// - [`BuyBitcoinRequest::MtPelerin`]: Fiat-to-Bitcoin, delivered over Lightning to the
+	// wallet's Lightning address (mainnet only).
 	BuyBitcoin(request BuyBitcoinRequest) (BuyBitcoinResponse, error)
 	// Check whether a username is free for this wallet to register.
 	//
 	// The check is signed with the wallet's identity key, so every call costs
 	// a signing operation and a server round trip: run it when the user
 	// finishes typing, not on every keystroke.
-	CheckLightningAddressAvailable(req CheckLightningAddressRequest) (bool, error)
+	CheckLightningAddressAvailable(request CheckLightningAddressRequest) (bool, error)
 	// Verifies a message signature against the provided public key. The message
 	// is SHA256 hashed before verification. The signature can be hex encoded
 	// in either DER or compact format.
@@ -3744,6 +3746,11 @@ type BreezSdkInterface interface {
 	//
 	// It also unregisters all event listeners, so listeners that reference
 	// the SDK no longer keep it alive after this call.
+	//
+	// When the app releases its last reference to the SDK without calling this,
+	// the SDK stops its background tasks on its own, unless something else still
+	// references it, such as an event listener that holds it. It doesn't wait for
+	// the tasks to stop, so call this before connecting again with the same storage.
 	//
 	// # Returns
 	//
@@ -3957,16 +3964,11 @@ type BreezSdkInterface interface {
 	// transaction in broadcast order, without broadcasting.
 	RecoverFunds(request RecoverFundsRequest, signer *CpfpSigner) (RecoverFundsResponse, error)
 	RefundDeposit(request RefundDepositRequest) (RefundDepositResponse, error)
-	// Runs one full pass of the pending-conversion refunder and returns how
-	// many conversions were refunded, skipped (held back by a safety window),
-	// or failed.
+	// Runs one pass over conversions that had not settled when their call
+	// returned, recording each as delivered or refunded once the provider has
+	// settled it, and returns how many were refunded, skipped or failed.
 	//
-	// The pass has two parts: refunding locally-marked failed conversions, and
-	// reconciling against Flashnet's clawback-eligible listing to catch
-	// conversions with no local marker (e.g. a storage write that never
-	// landed). The SDK's periodic background schedule runs only the local
-	// part; the reconcile runs at SDK init and on each call to this method, so
-	// this is the explicit entry point for driving a full pass on demand.
+	// The SDK runs this in the background. In server mode the host calls it.
 	RefundPendingConversions() (RefundPendingConversionsResponse, error)
 	RegisterLightningAddress(request RegisterLightningAddressRequest) (LightningAddressInfo, error)
 	// Registers a webhook to receive notifications for wallet events.
@@ -4426,6 +4428,8 @@ func (_self *BreezSdk) BuildUnsignedTransferPackage(request BuildUnsignedTransfe
 // - [`BuyBitcoinRequest::Moonpay`]: Fiat-to-Bitcoin, delivered to an
 // on-chain deposit address or as USDC on Solana (see [`MoonpayDelivery`]).
 // - [`BuyBitcoinRequest::CashApp`]: Lightning invoice + `cash.app` deep link (mainnet only).
+// - [`BuyBitcoinRequest::MtPelerin`]: Fiat-to-Bitcoin, delivered over Lightning to the
+// wallet's Lightning address (mainnet only).
 func (_self *BreezSdk) BuyBitcoin(request BuyBitcoinRequest) (BuyBitcoinResponse, error) {
 	_pointer := _self.ffiObject.incrementPointer("*BreezSdk")
 	defer _self.ffiObject.decrementPointer()
@@ -4466,7 +4470,7 @@ func (_self *BreezSdk) BuyBitcoin(request BuyBitcoinRequest) (BuyBitcoinResponse
 // The check is signed with the wallet's identity key, so every call costs
 // a signing operation and a server round trip: run it when the user
 // finishes typing, not on every keystroke.
-func (_self *BreezSdk) CheckLightningAddressAvailable(req CheckLightningAddressRequest) (bool, error) {
+func (_self *BreezSdk) CheckLightningAddressAvailable(request CheckLightningAddressRequest) (bool, error) {
 	_pointer := _self.ffiObject.incrementPointer("*BreezSdk")
 	defer _self.ffiObject.decrementPointer()
 	res, err := uniffiRustCallAsync[SdkError](
@@ -4481,7 +4485,7 @@ func (_self *BreezSdk) CheckLightningAddressAvailable(req CheckLightningAddressR
 			return FfiConverterBoolINSTANCE.Lift(ffi)
 		},
 		C.uniffi_breez_sdk_spark_fn_method_breezsdk_check_lightning_address_available(
-			_pointer, FfiConverterCheckLightningAddressRequestINSTANCE.Lower(req)),
+			_pointer, FfiConverterCheckLightningAddressRequestINSTANCE.Lower(request)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_breez_sdk_spark_rust_future_poll_i8(handle, continuation, data)
@@ -4804,6 +4808,11 @@ func (_self *BreezSdk) DeleteLightningAddress() error {
 //
 // It also unregisters all event listeners, so listeners that reference
 // the SDK no longer keep it alive after this call.
+//
+// When the app releases its last reference to the SDK without calling this,
+// the SDK stops its background tasks on its own, unless something else still
+// references it, such as an event listener that holds it. It doesn't wait for
+// the tasks to stop, so call this before connecting again with the same storage.
 //
 // # Returns
 //
@@ -6361,16 +6370,11 @@ func (_self *BreezSdk) RefundDeposit(request RefundDepositRequest) (RefundDeposi
 	return res, err
 }
 
-// Runs one full pass of the pending-conversion refunder and returns how
-// many conversions were refunded, skipped (held back by a safety window),
-// or failed.
+// Runs one pass over conversions that had not settled when their call
+// returned, recording each as delivered or refunded once the provider has
+// settled it, and returns how many were refunded, skipped or failed.
 //
-// The pass has two parts: refunding locally-marked failed conversions, and
-// reconciling against Flashnet's clawback-eligible listing to catch
-// conversions with no local marker (e.g. a storage write that never
-// landed). The SDK's periodic background schedule runs only the local
-// part; the reconcile runs at SDK init and on each call to this method, so
-// this is the explicit entry point for driving a full pass on demand.
+// The SDK runs this in the background. In server mode the host calls it.
 func (_self *BreezSdk) RefundPendingConversions() (RefundPendingConversionsResponse, error) {
 	_pointer := _self.ffiObject.incrementPointer("*BreezSdk")
 	defer _self.ffiObject.decrementPointer()
@@ -8870,11 +8874,12 @@ type ExternalSparkSigner interface {
 	// network round-trips rather than local computation. Local signers return
 	// false; a hosted signer like Turnkey returns true. With a remote signer the
 	// SDK skips redundant calls, e.g. re-deriving keys for leaves it has already
-	// verified, and does not support the watchtower fee ladder.
+	// verified, and does not support the watchtower fee ladder. The SDK reads it
+	// once, when it is built.
 	IsRemote() bool
 	// Whether [`sign_frost`](Self::sign_frost) can sign jobs whose
 	// `adaptor_v2` is set, with version 2 adaptor signing. The SDK only sets it
-	// for a signer that returns true.
+	// for a signer that returns true. The SDK reads it once, when it is built.
 	SupportsAdaptorV2() bool
 	// The static-deposit signing public key at `index`.
 	GetStaticDepositPublicKey(index uint32) (PublicKeyBytes, error)
@@ -9008,7 +9013,8 @@ func (_self *ExternalSparkSignerImpl) GetPublicKeyForLeaf(leafId ExternalTreeNod
 // network round-trips rather than local computation. Local signers return
 // false; a hosted signer like Turnkey returns true. With a remote signer the
 // SDK skips redundant calls, e.g. re-deriving keys for leaves it has already
-// verified, and does not support the watchtower fee ladder.
+// verified, and does not support the watchtower fee ladder. The SDK reads it
+// once, when it is built.
 func (_self *ExternalSparkSignerImpl) IsRemote() bool {
 	_pointer := _self.ffiObject.incrementPointer("ExternalSparkSigner")
 	defer _self.ffiObject.decrementPointer()
@@ -9020,7 +9026,7 @@ func (_self *ExternalSparkSignerImpl) IsRemote() bool {
 
 // Whether [`sign_frost`](Self::sign_frost) can sign jobs whose
 // `adaptor_v2` is set, with version 2 adaptor signing. The SDK only sets it
-// for a signer that returns true.
+// for a signer that returns true. The SDK reads it once, when it is built.
 func (_self *ExternalSparkSignerImpl) SupportsAdaptorV2() bool {
 	_pointer := _self.ffiObject.incrementPointer("ExternalSparkSigner")
 	defer _self.ffiObject.decrementPointer()
@@ -11894,8 +11900,9 @@ type PrfProvider interface {
 	// `request.allow_credentials` and
 	// `request.prefer_immediately_available_credentials` shape this single
 	// ceremony; providers that don't model them (file-backed, `YubiKey`)
-	// ignore them. Returns the seeds plus the credential ID observed in the
-	// same assertion, absent when the provider does not surface it.
+	// ignore them. Returns the seeds plus the credential ID and user handle
+	// observed in the same assertion, each absent when the provider does
+	// not surface it.
 	DeriveSeeds(request DeriveSeedsRequest) (DeriveSeedsOutput, error)
 	// Whether this provider can produce PRF outputs on the current
 	// device. Hosts gate UX on the result.
@@ -11960,8 +11967,9 @@ type PrfProviderImpl struct {
 // `request.allow_credentials` and
 // `request.prefer_immediately_available_credentials` shape this single
 // ceremony; providers that don't model them (file-backed, `YubiKey`)
-// ignore them. Returns the seeds plus the credential ID observed in the
-// same assertion, absent when the provider does not surface it.
+// ignore them. Returns the seeds plus the credential ID and user handle
+// observed in the same assertion, each absent when the provider does
+// not surface it.
 func (_self *PrfProviderImpl) DeriveSeeds(request DeriveSeedsRequest) (DeriveSeedsOutput, error) {
 	_pointer := _self.ffiObject.incrementPointer("PrfProvider")
 	defer _self.ffiObject.decrementPointer()
@@ -12976,15 +12984,15 @@ type SdkBuilderInterface interface {
 	// - `fiat_service`: The fiat service to be used.
 	WithFiatService(fiatService FiatService)
 	WithLnurlClient(lnurlClient RestClient)
-	// **Deprecated.** Use [`with_storage`](SdkBuilder::with_storage) with
-	// [`mysql_storage`](crate::mysql_storage).
+	// **Deprecated.** Use [`with_storage_backend`](SdkBuilder::with_storage_backend)
+	// with [`mysql_storage`](crate::mysql_storage).
 	WithMysqlBackend(config MysqlStorageConfig) error
 	// Sets the payment observer to be used by the SDK.
 	// Arguments:
 	// - `payment_observer`: The payment observer to be used.
 	WithPaymentObserver(paymentObserver PaymentObserver)
-	// **Deprecated.** Use [`with_storage`](SdkBuilder::with_storage) with
-	// [`postgres_storage`](crate::postgres_storage).
+	// **Deprecated.** Use [`with_storage_backend`](SdkBuilder::with_storage_backend)
+	// with [`postgres_storage`](crate::postgres_storage).
 	WithPostgresBackend(config PostgresStorageConfig) error
 	// Adds a REST chain service backend to be used by the SDK. Call it more
 	// than once to add fallbacks, tried in the order they were added.
@@ -13253,8 +13261,8 @@ func (_self *SdkBuilder) WithLnurlClient(lnurlClient RestClient) {
 
 }
 
-// **Deprecated.** Use [`with_storage`](SdkBuilder::with_storage) with
-// [`mysql_storage`](crate::mysql_storage).
+// **Deprecated.** Use [`with_storage_backend`](SdkBuilder::with_storage_backend)
+// with [`mysql_storage`](crate::mysql_storage).
 func (_self *SdkBuilder) WithMysqlBackend(config MysqlStorageConfig) error {
 	_pointer := _self.ffiObject.incrementPointer("*SdkBuilder")
 	defer _self.ffiObject.decrementPointer()
@@ -13315,8 +13323,8 @@ func (_self *SdkBuilder) WithPaymentObserver(paymentObserver PaymentObserver) {
 
 }
 
-// **Deprecated.** Use [`with_storage`](SdkBuilder::with_storage) with
-// [`postgres_storage`](crate::postgres_storage).
+// **Deprecated.** Use [`with_storage_backend`](SdkBuilder::with_storage_backend)
+// with [`postgres_storage`](crate::postgres_storage).
 func (_self *SdkBuilder) WithPostgresBackend(config PostgresStorageConfig) error {
 	_pointer := _self.ffiObject.incrementPointer("*SdkBuilder")
 	defer _self.ffiObject.decrementPointer()
@@ -13935,6 +13943,10 @@ type Storage interface {
 	SetCachedItem(key string, value string) error
 	// Lists payments with optional filters and pagination
 	//
+	// Leaves out payments nested under another (with a parent payment id),
+	// unless a payment details filter asks for
+	// [`ConversionFilter::AmmUnsettled`]: then nested payments are listed too.
+	//
 	// # Arguments
 	//
 	// * `list_payments_request` - The request to list payments
@@ -14183,6 +14195,10 @@ func (_self *StorageImpl) SetCachedItem(key string, value string) error {
 }
 
 // Lists payments with optional filters and pagination
+//
+// Leaves out payments nested under another (with a parent payment id),
+// unless a payment details filter asks for
+// [`ConversionFilter::AmmUnsettled`]: then nested payments are listed too.
 //
 // # Arguments
 //
@@ -17687,7 +17703,7 @@ type TokenIssuerInterface interface {
 	//
 	// # Arguments
 	//
-	// * `request`: The request contiaining the amount of the supply to mint
+	// * `request`: The request containing the amount of the supply to mint
 	//
 	// # Returns
 	//
@@ -17938,7 +17954,7 @@ func (_self *TokenIssuer) GetIssuerTokenMetadata() (TokenMetadata, error) {
 //
 // # Arguments
 //
-// * `request`: The request contiaining the amount of the supply to mint
+// * `request`: The request containing the amount of the supply to mint
 //
 // # Returns
 //
@@ -19212,6 +19228,10 @@ type BridgeRoutePair struct {
 	// The side whose base units [`CreateBridgeRequest::amount`] is in, per
 	// its `decimals`.
 	AmountSide BridgeAmountSide
+	// The amount the recipient's URI requests, in `destination` base units,
+	// rounded up to its `decimals`. Set on a route paying the stablecoin the
+	// URI names. Leave [`CreateBridgeRequest::amount`] unset to pay it.
+	RequestedAmount *u128
 }
 
 func (r *BridgeRoutePair) Destroy() {
@@ -19220,6 +19240,7 @@ func (r *BridgeRoutePair) Destroy() {
 	FfiDestroyerBridgeRoutePairSide{}.Destroy(r.Destination)
 	FfiDestroyerOptionalCrossChainRouteLimits{}.Destroy(r.Limits)
 	FfiDestroyerBridgeAmountSide{}.Destroy(r.AmountSide)
+	FfiDestroyerOptionalTypeu128{}.Destroy(r.RequestedAmount)
 }
 
 type FfiConverterBridgeRoutePair struct{}
@@ -19237,6 +19258,7 @@ func (c FfiConverterBridgeRoutePair) Read(reader io.Reader) BridgeRoutePair {
 		FfiConverterBridgeRoutePairSideINSTANCE.Read(reader),
 		FfiConverterOptionalCrossChainRouteLimitsINSTANCE.Read(reader),
 		FfiConverterBridgeAmountSideINSTANCE.Read(reader),
+		FfiConverterOptionalTypeu128INSTANCE.Read(reader),
 	}
 }
 
@@ -19254,6 +19276,7 @@ func (c FfiConverterBridgeRoutePair) Write(writer io.Writer, value BridgeRoutePa
 	FfiConverterBridgeRoutePairSideINSTANCE.Write(writer, value.Destination)
 	FfiConverterOptionalCrossChainRouteLimitsINSTANCE.Write(writer, value.Limits)
 	FfiConverterBridgeAmountSideINSTANCE.Write(writer, value.AmountSide)
+	FfiConverterOptionalTypeu128INSTANCE.Write(writer, value.RequestedAmount)
 }
 
 type FfiDestroyerBridgeRoutePair struct{}
@@ -20732,8 +20755,9 @@ func (_ FfiDestroyerConnectWithPasskeyRequest) Destroy(value ConnectWithPasskeyR
 //
 // `credential` carries whichever credential signed in or was
 // registered, when the provider surfaces it. The register path also
-// populates the attestation fields (`aaguid`, `backup_eligible`); the
-// sign-in path sets only `credential_id`.
+// populates the attestation fields (`aaguid`, `backup_eligible`). The
+// sign-in path sets only `credential_id` and, when the provider
+// surfaces it, `user_id`.
 //
 // `labels` is the user's discovered label set when `request.label` was
 // `None` (the returning-user multi-wallet case): `wallet` is the default
@@ -21217,9 +21241,9 @@ type ConversionOptions struct {
 	// `estimated_amount * (1 - max_slippage_bps / 10_000)`.
 	MaxSlippageBps *uint32
 	// The optional timeout in seconds to wait for the conversion to complete
-	// when fulfilling the payment. This timeout only concerns waiting for the received
-	// payment of the conversion. If the timeout is reached before the conversion
-	// is complete, the payment will fail. Defaults to 30 seconds if not set.
+	// when fulfilling the payment. If the timeout is reached before the conversion
+	// is complete, the payment fails and the conversion settles in the background.
+	// Defaults to 60 seconds if not set.
 	CompletionTimeoutSecs *uint32
 }
 
@@ -21387,8 +21411,9 @@ type CreateBridgeRequest struct {
 	// `decimals`: the recipient's stablecoin when they are paid in one,
 	// otherwise what the payer pays (sats over Lightning, or their
 	// stablecoin). A stablecoin amount at parity is the USD value:
-	// `1_000_000` is 1 USDC at 6 decimals.
-	Amount u128
+	// `1_000_000` is 1 USDC at 6 decimals. Unset pays the amount the
+	// recipient's URI requests, which the route's `requested_amount` shows.
+	Amount *u128
 	// The payer's address on the source chain, where the deposit is refunded
 	// if the recipient can't be paid. Required to pay a Lightning address or
 	// when the payer sends from an exchange, and advised for BSC and Tron:
@@ -21409,7 +21434,7 @@ type CreateBridgeRequest struct {
 func (r *CreateBridgeRequest) Destroy() {
 	FfiDestroyerString{}.Destroy(r.Recipient)
 	FfiDestroyerBridgeRoutePair{}.Destroy(r.Route)
-	FfiDestroyerTypeu128{}.Destroy(r.Amount)
+	FfiDestroyerOptionalTypeu128{}.Destroy(r.Amount)
 	FfiDestroyerOptionalString{}.Destroy(r.RefundAddress)
 	FfiDestroyerOptionalFeePolicy{}.Destroy(r.FeePolicy)
 	FfiDestroyerOptionalUint32{}.Destroy(r.MaxSlippageBps)
@@ -21427,7 +21452,7 @@ func (c FfiConverterCreateBridgeRequest) Read(reader io.Reader) CreateBridgeRequ
 	return CreateBridgeRequest{
 		FfiConverterStringINSTANCE.Read(reader),
 		FfiConverterBridgeRoutePairINSTANCE.Read(reader),
-		FfiConverterTypeu128INSTANCE.Read(reader),
+		FfiConverterOptionalTypeu128INSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterOptionalFeePolicyINSTANCE.Read(reader),
 		FfiConverterOptionalUint32INSTANCE.Read(reader),
@@ -21445,7 +21470,7 @@ func (c FfiConverterCreateBridgeRequest) LowerExternal(value CreateBridgeRequest
 func (c FfiConverterCreateBridgeRequest) Write(writer io.Writer, value CreateBridgeRequest) {
 	FfiConverterStringINSTANCE.Write(writer, value.Recipient)
 	FfiConverterBridgeRoutePairINSTANCE.Write(writer, value.Route)
-	FfiConverterTypeu128INSTANCE.Write(writer, value.Amount)
+	FfiConverterOptionalTypeu128INSTANCE.Write(writer, value.Amount)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.RefundAddress)
 	FfiConverterOptionalFeePolicyINSTANCE.Write(writer, value.FeePolicy)
 	FfiConverterOptionalUint32INSTANCE.Write(writer, value.MaxSlippageBps)
@@ -21834,7 +21859,9 @@ type CrossChainAddressDetails struct {
 	AddressFamily   CrossChainAddressFamily
 	ContractAddress *string
 	ChainId         *uint64
-	Amount          *u128
+	// The amount the URI requests. To pay it, leave the amount unset when
+	// preparing the payment or creating the bridge.
+	Amount *CrossChainAmount
 }
 
 func (r *CrossChainAddressDetails) Destroy() {
@@ -21842,7 +21869,7 @@ func (r *CrossChainAddressDetails) Destroy() {
 	FfiDestroyerCrossChainAddressFamily{}.Destroy(r.AddressFamily)
 	FfiDestroyerOptionalString{}.Destroy(r.ContractAddress)
 	FfiDestroyerOptionalUint64{}.Destroy(r.ChainId)
-	FfiDestroyerOptionalTypeu128{}.Destroy(r.Amount)
+	FfiDestroyerOptionalCrossChainAmount{}.Destroy(r.Amount)
 }
 
 type FfiConverterCrossChainAddressDetails struct{}
@@ -21859,7 +21886,7 @@ func (c FfiConverterCrossChainAddressDetails) Read(reader io.Reader) CrossChainA
 		FfiConverterCrossChainAddressFamilyINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
-		FfiConverterOptionalTypeu128INSTANCE.Read(reader),
+		FfiConverterOptionalCrossChainAmountINSTANCE.Read(reader),
 	}
 }
 
@@ -21876,7 +21903,7 @@ func (c FfiConverterCrossChainAddressDetails) Write(writer io.Writer, value Cros
 	FfiConverterCrossChainAddressFamilyINSTANCE.Write(writer, value.AddressFamily)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.ContractAddress)
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.ChainId)
-	FfiConverterOptionalTypeu128INSTANCE.Write(writer, value.Amount)
+	FfiConverterOptionalCrossChainAmountINSTANCE.Write(writer, value.Amount)
 }
 
 type FfiDestroyerCrossChainAddressDetails struct{}
@@ -22058,7 +22085,8 @@ func (_ FfiDestroyerCrossChainReceiveInfo) Destroy(value CrossChainReceiveInfo) 
 // `min_amount` / `max_amount` bound the asset that is paid in, so which asset
 // they are denominated in follows the direction: the Spark-side asset on a
 // send, the external asset on a receive. The USD band bounds the order's
-// value and reads the same in both directions.
+// value. On a send of BTC to a USD stablecoin, it bounds the amount
+// delivered, so the smallest payment also covers the route's fees.
 type CrossChainRouteLimits struct {
 	// Smallest amount accepted, in the base units of the asset paid in.
 	MinAmount *u128
@@ -22139,6 +22167,11 @@ type CrossChainRoutePair struct {
 	// Rails this route can be delivered over, orthogonal to
 	// `accepted_assets` (the asset moved vs the rail moved on).
 	DeliveryMethods []DeliveryMethod
+	// The amount the recipient's URI requests, in this route's base units
+	// (`decimals`), rounded up to them. Set on a `Send` listing for the
+	// token the URI names, so a route with it holds only for that recipient.
+	// Leave the prepare request's `amount` unset to deliver it.
+	RequestedAmount *u128
 }
 
 func (r *CrossChainRoutePair) Destroy() {
@@ -22151,6 +22184,7 @@ func (r *CrossChainRoutePair) Destroy() {
 	FfiDestroyerBool{}.Destroy(r.ExactOutEligible)
 	FfiDestroyerSequenceCrossChainAcceptedAsset{}.Destroy(r.AcceptedAssets)
 	FfiDestroyerSequenceDeliveryMethod{}.Destroy(r.DeliveryMethods)
+	FfiDestroyerOptionalTypeu128{}.Destroy(r.RequestedAmount)
 }
 
 type FfiConverterCrossChainRoutePair struct{}
@@ -22172,6 +22206,7 @@ func (c FfiConverterCrossChainRoutePair) Read(reader io.Reader) CrossChainRouteP
 		FfiConverterBoolINSTANCE.Read(reader),
 		FfiConverterSequenceCrossChainAcceptedAssetINSTANCE.Read(reader),
 		FfiConverterSequenceDeliveryMethodINSTANCE.Read(reader),
+		FfiConverterOptionalTypeu128INSTANCE.Read(reader),
 	}
 }
 
@@ -22193,6 +22228,7 @@ func (c FfiConverterCrossChainRoutePair) Write(writer io.Writer, value CrossChai
 	FfiConverterBoolINSTANCE.Write(writer, value.ExactOutEligible)
 	FfiConverterSequenceCrossChainAcceptedAssetINSTANCE.Write(writer, value.AcceptedAssets)
 	FfiConverterSequenceDeliveryMethodINSTANCE.Write(writer, value.DeliveryMethods)
+	FfiConverterOptionalTypeu128INSTANCE.Write(writer, value.RequestedAmount)
 }
 
 type FfiDestroyerCrossChainRoutePair struct{}
@@ -22362,11 +22398,15 @@ type DeriveSeedsOutput struct {
 	Seeds [][]byte
 	// Absent when the provider does not surface it.
 	CredentialId *[]byte
+	// `WebAuthn` user handle of the asserted credential. Absent when
+	// the provider does not surface it.
+	UserId *[]byte
 }
 
 func (r *DeriveSeedsOutput) Destroy() {
 	FfiDestroyerSequenceBytes{}.Destroy(r.Seeds)
 	FfiDestroyerOptionalBytes{}.Destroy(r.CredentialId)
+	FfiDestroyerOptionalBytes{}.Destroy(r.UserId)
 }
 
 type FfiConverterDeriveSeedsOutput struct{}
@@ -22380,6 +22420,7 @@ func (c FfiConverterDeriveSeedsOutput) Lift(rb RustBufferI) DeriveSeedsOutput {
 func (c FfiConverterDeriveSeedsOutput) Read(reader io.Reader) DeriveSeedsOutput {
 	return DeriveSeedsOutput{
 		FfiConverterSequenceBytesINSTANCE.Read(reader),
+		FfiConverterOptionalBytesINSTANCE.Read(reader),
 		FfiConverterOptionalBytesINSTANCE.Read(reader),
 	}
 }
@@ -22395,6 +22436,7 @@ func (c FfiConverterDeriveSeedsOutput) LowerExternal(value DeriveSeedsOutput) Ex
 func (c FfiConverterDeriveSeedsOutput) Write(writer io.Writer, value DeriveSeedsOutput) {
 	FfiConverterSequenceBytesINSTANCE.Write(writer, value.Seeds)
 	FfiConverterOptionalBytesINSTANCE.Write(writer, value.CredentialId)
+	FfiConverterOptionalBytesINSTANCE.Write(writer, value.UserId)
 }
 
 type FfiDestroyerDeriveSeedsOutput struct{}
@@ -25064,9 +25106,15 @@ type GetBridgeStatusResponse struct {
 	AmountOut *u128
 	// The payer's transaction on the source chain.
 	DepositTxHash *string
-	// The transaction that paid the recipient, or the Spark transfer when the
-	// recipient is on Spark. Set once completed.
+	// The transaction that paid the recipient, or the provider's Spark
+	// transfer when the recipient is on Spark. Over Lightning it is the Spark
+	// transfer that paid the invoice, and `delivery_payment_hash` holds its
+	// payment hash. Set once completed.
 	DeliveryTxHash *string
+	// The payment hash of the invoice that paid the recipient over
+	// Lightning, as the recipient's node records it. Set once completed, if
+	// the provider reports it.
+	DeliveryPaymentHash *string
 	// The transaction that refunded the payer.
 	RefundTxHash *string
 	// The provider's error code when the bridge failed.
@@ -25081,6 +25129,7 @@ func (r *GetBridgeStatusResponse) Destroy() {
 	FfiDestroyerOptionalTypeu128{}.Destroy(r.AmountOut)
 	FfiDestroyerOptionalString{}.Destroy(r.DepositTxHash)
 	FfiDestroyerOptionalString{}.Destroy(r.DeliveryTxHash)
+	FfiDestroyerOptionalString{}.Destroy(r.DeliveryPaymentHash)
 	FfiDestroyerOptionalString{}.Destroy(r.RefundTxHash)
 	FfiDestroyerOptionalString{}.Destroy(r.ErrorCode)
 }
@@ -25104,6 +25153,7 @@ func (c FfiConverterGetBridgeStatusResponse) Read(reader io.Reader) GetBridgeSta
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
 		FfiConverterOptionalStringINSTANCE.Read(reader),
+		FfiConverterOptionalStringINSTANCE.Read(reader),
 	}
 }
 
@@ -25123,6 +25173,7 @@ func (c FfiConverterGetBridgeStatusResponse) Write(writer io.Writer, value GetBr
 	FfiConverterOptionalTypeu128INSTANCE.Write(writer, value.AmountOut)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.DepositTxHash)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.DeliveryTxHash)
+	FfiConverterOptionalStringINSTANCE.Write(writer, value.DeliveryPaymentHash)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.RefundTxHash)
 	FfiConverterOptionalStringINSTANCE.Write(writer, value.ErrorCode)
 }
@@ -27343,8 +27394,8 @@ func (_ FfiDestroyerLogEntry) Destroy(value LogEntry) {
 	value.Destroy()
 }
 
-// The most a deposit claim may cost: an on-chain part plus an optional share
-// of the deposit amount.
+// The most a deposit claim may cost: an on-chain part plus an optional fixed
+// amount and an optional share of the deposit amount.
 type MaxFee struct {
 	Onchain MaxOnchainFee
 	// A share of the deposit amount added on top of the on-chain part, in parts
@@ -27352,11 +27403,16 @@ type MaxFee struct {
 	// with the deposit. It applies to every claim, early ones included. Unset
 	// adds nothing.
 	ProportionalPpm *uint32
+	// A fixed number of sats added on top of the on-chain part, to allow for a
+	// flat provider fee. It applies to every claim, early ones included. Unset
+	// adds nothing.
+	FixedSats *uint64
 }
 
 func (r *MaxFee) Destroy() {
 	FfiDestroyerMaxOnchainFee{}.Destroy(r.Onchain)
 	FfiDestroyerOptionalUint32{}.Destroy(r.ProportionalPpm)
+	FfiDestroyerOptionalUint64{}.Destroy(r.FixedSats)
 }
 
 type FfiConverterMaxFee struct{}
@@ -27371,6 +27427,7 @@ func (c FfiConverterMaxFee) Read(reader io.Reader) MaxFee {
 	return MaxFee{
 		FfiConverterMaxOnchainFeeINSTANCE.Read(reader),
 		FfiConverterOptionalUint32INSTANCE.Read(reader),
+		FfiConverterOptionalUint64INSTANCE.Read(reader),
 	}
 }
 
@@ -27385,6 +27442,7 @@ func (c FfiConverterMaxFee) LowerExternal(value MaxFee) ExternalCRustBuffer {
 func (c FfiConverterMaxFee) Write(writer io.Writer, value MaxFee) {
 	FfiConverterMaxOnchainFeeINSTANCE.Write(writer, value.Onchain)
 	FfiConverterOptionalUint32INSTANCE.Write(writer, value.ProportionalPpm)
+	FfiConverterOptionalUint64INSTANCE.Write(writer, value.FixedSats)
 }
 
 type FfiDestroyerMaxFee struct{}
@@ -27828,15 +27886,16 @@ func (_ FfiDestroyerPasskeyConfig) Destroy(value PasskeyConfig) {
 }
 
 // A passkey credential from a register or sign-in ceremony.
-// `credential_id` is always set; the attestation fields are
-// populated on registration and absent on sign-in (an assertion
+// `credential_id` is always set. `user_id` is set on registration, and
+// on sign-in when the provider surfaces it. The attestation fields
+// are populated on registration and absent on sign-in (an assertion
 // carries no attestation). Persist `credential_id` to drive
 // `exclude_credentials` / `allow_credentials` on later calls.
 type PasskeyCredential struct {
 	// The credential used on sign-in or created on registration.
 	CredentialId []byte
-	// `WebAuthn` user handle, provider-minted at registration.
-	// Absent on sign-in.
+	// `WebAuthn` user handle, provider-minted at registration. Absent
+	// on sign-in when the provider does not surface it.
 	UserId *[]byte
 	// Authenticator AAGUID. A display hint only: the attestation is
 	// unverified. Absent on sign-in.
@@ -29101,7 +29160,8 @@ func (_ FfiDestroyerPrepareSendBatchResponse) Destroy(value PrepareSendBatchResp
 type PrepareSendPaymentRequest struct {
 	PaymentRequest PaymentRequest
 	// The amount to send.
-	// Optional for payment requests with embedded amounts (e.g., Spark/Bolt11 invoices with amounts).
+	// Optional for payment requests with embedded amounts (e.g., Spark/Bolt11 invoices with amounts),
+	// and for cross-chain routes with a `requested_amount`, which the payment then delivers.
 	// Required for Spark addresses, Bitcoin addresses, and amountless invoices.
 	// Denominated in satoshis for Bitcoin payments, or token base units for token payments.
 	Amount *u128
@@ -29174,9 +29234,13 @@ type PrepareSendPaymentResponse struct {
 	// (including token-to-Bitcoin conversions), or token base units for token payments.
 	// When a conversion is present, the input amount is in
 	// `conversion_estimate.amount_in`.
+	// A USDC/USDT send requested in sats that the sats balance can't cover
+	// is paid in the Stable Balance token when the route accepts it: the
+	// amount is then in that token's base units, as `token_identifier` shows.
 	Amount u128
 	// Optional token identifier for token payments.
 	// Absence indicates that the payment is a Bitcoin payment.
+	// Can name the Stable Balance token for a USDC/USDT send requested in sats.
 	TokenIdentifier *string
 	// When set, the payment will include a conversion step before sending the payment
 	ConversionEstimate *ConversionEstimate
@@ -30455,13 +30519,13 @@ func (_ FfiDestroyerRefundDepositResponse) Destroy(value RefundDepositResponse) 
 
 // Response from refunding pending conversions.
 type RefundPendingConversionsResponse struct {
-	// Conversions successfully refunded this pass.
+	// Conversions recorded as refunded this pass.
 	Refunded uint32
-	// Conversions not clawed back this pass: held back by a safety window, or
-	// found to have executed after all. Only the former are retried.
+	// Conversions not refunded this pass: found delivered, or still in
+	// progress. Those still in progress are retried.
 	Skipped uint32
-	// Conversions whose clawback did not complete this pass (rejected or
-	// errored; funds not returned). The next pass will retry them.
+	// Conversions that failed without their funds coming back, or whose pass
+	// errored. The next pass retries them.
 	Failed uint32
 }
 
@@ -31569,8 +31633,8 @@ type SignInResponse struct {
 	// The credential the user signed in with, when the underlying
 	// [`PrfProvider`] surfaces it. `None` for providers that don't
 	// expose this signal (CLI / file-backed / hardware). Only
-	// `credential_id` is set: a sign-in assertion carries no
-	// attestation.
+	// `credential_id` and, when the provider surfaces it, `user_id`
+	// are set: a sign-in assertion carries no attestation.
 	Credential *PasskeyCredential
 }
 
@@ -32398,7 +32462,8 @@ type StableBalanceConfig struct {
 	ThresholdSats *uint64
 	// Maximum slippage in basis points (1/100 of a percent).
 	//
-	// Defaults to 10 bps (0.1%) if not set.
+	// Defaults to 10 bps (0.1%) if not set. On mainnet it must be at least
+	// 10 bps.
 	MaxSlippageBps *uint32
 }
 
@@ -32505,11 +32570,14 @@ type StorageListPaymentsRequest struct {
 	StatusFilter         *[]PaymentStatus
 	AssetFilter          *AssetFilter
 	PaymentDetailsFilter *[]StoragePaymentDetailsFilter
-	FromTimestamp        *uint64
-	ToTimestamp          *uint64
-	Offset               *uint32
-	Limit                *uint32
-	SortAscending        *bool
+	// Only payments whose own conversion status, the one stored with their
+	// metadata, is one of these. Unset, the status is not filtered on.
+	ConversionStatusFilter *[]ConversionStatus
+	FromTimestamp          *uint64
+	ToTimestamp            *uint64
+	Offset                 *uint32
+	Limit                  *uint32
+	SortAscending          *bool
 }
 
 func (r *StorageListPaymentsRequest) Destroy() {
@@ -32517,6 +32585,7 @@ func (r *StorageListPaymentsRequest) Destroy() {
 	FfiDestroyerOptionalSequencePaymentStatus{}.Destroy(r.StatusFilter)
 	FfiDestroyerOptionalAssetFilter{}.Destroy(r.AssetFilter)
 	FfiDestroyerOptionalSequenceStoragePaymentDetailsFilter{}.Destroy(r.PaymentDetailsFilter)
+	FfiDestroyerOptionalSequenceConversionStatus{}.Destroy(r.ConversionStatusFilter)
 	FfiDestroyerOptionalUint64{}.Destroy(r.FromTimestamp)
 	FfiDestroyerOptionalUint64{}.Destroy(r.ToTimestamp)
 	FfiDestroyerOptionalUint32{}.Destroy(r.Offset)
@@ -32538,6 +32607,7 @@ func (c FfiConverterStorageListPaymentsRequest) Read(reader io.Reader) StorageLi
 		FfiConverterOptionalSequencePaymentStatusINSTANCE.Read(reader),
 		FfiConverterOptionalAssetFilterINSTANCE.Read(reader),
 		FfiConverterOptionalSequenceStoragePaymentDetailsFilterINSTANCE.Read(reader),
+		FfiConverterOptionalSequenceConversionStatusINSTANCE.Read(reader),
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
 		FfiConverterOptionalUint64INSTANCE.Read(reader),
 		FfiConverterOptionalUint32INSTANCE.Read(reader),
@@ -32559,6 +32629,7 @@ func (c FfiConverterStorageListPaymentsRequest) Write(writer io.Writer, value St
 	FfiConverterOptionalSequencePaymentStatusINSTANCE.Write(writer, value.StatusFilter)
 	FfiConverterOptionalAssetFilterINSTANCE.Write(writer, value.AssetFilter)
 	FfiConverterOptionalSequenceStoragePaymentDetailsFilterINSTANCE.Write(writer, value.PaymentDetailsFilter)
+	FfiConverterOptionalSequenceConversionStatusINSTANCE.Write(writer, value.ConversionStatusFilter)
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.FromTimestamp)
 	FfiConverterOptionalUint64INSTANCE.Write(writer, value.ToTimestamp)
 	FfiConverterOptionalUint32INSTANCE.Write(writer, value.Offset)
@@ -33981,11 +34052,15 @@ type WalletSetup struct {
 	// Credential that derived this wallet. Absent when the provider
 	// does not surface it.
 	CredentialId *[]byte
+	// `WebAuthn` user handle of that credential. Absent when the
+	// provider does not surface it.
+	UserId *[]byte
 }
 
 func (r *WalletSetup) Destroy() {
 	FfiDestroyerWallet{}.Destroy(r.Wallet)
 	FfiDestroyerOptionalBytes{}.Destroy(r.CredentialId)
+	FfiDestroyerOptionalBytes{}.Destroy(r.UserId)
 }
 
 type FfiConverterWalletSetup struct{}
@@ -33999,6 +34074,7 @@ func (c FfiConverterWalletSetup) Lift(rb RustBufferI) WalletSetup {
 func (c FfiConverterWalletSetup) Read(reader io.Reader) WalletSetup {
 	return WalletSetup{
 		FfiConverterWalletINSTANCE.Read(reader),
+		FfiConverterOptionalBytesINSTANCE.Read(reader),
 		FfiConverterOptionalBytesINSTANCE.Read(reader),
 	}
 }
@@ -34014,6 +34090,7 @@ func (c FfiConverterWalletSetup) LowerExternal(value WalletSetup) ExternalCRustB
 func (c FfiConverterWalletSetup) Write(writer io.Writer, value WalletSetup) {
 	FfiConverterWalletINSTANCE.Write(writer, value.Wallet)
 	FfiConverterOptionalBytesINSTANCE.Write(writer, value.CredentialId)
+	FfiConverterOptionalBytesINSTANCE.Write(writer, value.UserId)
 }
 
 type FfiDestroyerWalletSetup struct{}
@@ -34327,7 +34404,8 @@ func (_ FfiDestroyerAmount) Destroy(value Amount) {
 type AmountAdjustmentReason uint
 
 const (
-	// The amount was increased to meet the minimum conversion limit.
+	// The amount was increased to meet the minimum conversion limit. When the
+	// balance is under that limit, the conversion fails instead.
 	AmountAdjustmentReasonFlooredToMinLimit AmountAdjustmentReason = 1
 	// The amount was increased to convert the full token balance,
 	// avoiding a remaining balance below the minimum conversion limit (token dust).
@@ -34666,6 +34744,82 @@ type FfiDestroyerBitcoinNetwork struct{}
 func (_ FfiDestroyerBitcoinNetwork) Destroy(value BitcoinNetwork) {
 }
 
+// What a BOLT11 invoice carries as its description.
+type Bolt11InvoiceDescription interface {
+	Destroy()
+}
+
+// A text description, shown to the payer.
+type Bolt11InvoiceDescriptionMemo struct {
+	Memo string
+}
+
+func (e Bolt11InvoiceDescriptionMemo) Destroy() {
+	FfiDestroyerString{}.Destroy(e.Memo)
+}
+
+// The hex-encoded SHA-256 (32 bytes) of a description the payer gets
+// elsewhere. For an LNURL-pay (LUD-06) invoice, the SHA-256 of the
+// metadata sent to the payer.
+type Bolt11InvoiceDescriptionHash struct {
+	Hash string
+}
+
+func (e Bolt11InvoiceDescriptionHash) Destroy() {
+	FfiDestroyerString{}.Destroy(e.Hash)
+}
+
+type FfiConverterBolt11InvoiceDescription struct{}
+
+var FfiConverterBolt11InvoiceDescriptionINSTANCE = FfiConverterBolt11InvoiceDescription{}
+
+func (c FfiConverterBolt11InvoiceDescription) Lift(rb RustBufferI) Bolt11InvoiceDescription {
+	return LiftFromRustBuffer[Bolt11InvoiceDescription](c, rb)
+}
+
+func (c FfiConverterBolt11InvoiceDescription) Lower(value Bolt11InvoiceDescription) C.RustBuffer {
+	return LowerIntoRustBuffer[Bolt11InvoiceDescription](c, value)
+}
+
+func (c FfiConverterBolt11InvoiceDescription) LowerExternal(value Bolt11InvoiceDescription) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[Bolt11InvoiceDescription](c, value))
+}
+func (FfiConverterBolt11InvoiceDescription) Read(reader io.Reader) Bolt11InvoiceDescription {
+	id := readInt32(reader)
+	switch id {
+	case 1:
+		return Bolt11InvoiceDescriptionMemo{
+			FfiConverterStringINSTANCE.Read(reader),
+		}
+	case 2:
+		return Bolt11InvoiceDescriptionHash{
+			FfiConverterStringINSTANCE.Read(reader),
+		}
+	default:
+		panic(fmt.Sprintf("invalid enum value %v in FfiConverterBolt11InvoiceDescription.Read()", id))
+	}
+}
+
+func (FfiConverterBolt11InvoiceDescription) Write(writer io.Writer, value Bolt11InvoiceDescription) {
+	switch variant_value := value.(type) {
+	case Bolt11InvoiceDescriptionMemo:
+		writeInt32(writer, 1)
+		FfiConverterStringINSTANCE.Write(writer, variant_value.Memo)
+	case Bolt11InvoiceDescriptionHash:
+		writeInt32(writer, 2)
+		FfiConverterStringINSTANCE.Write(writer, variant_value.Hash)
+	default:
+		_ = variant_value
+		panic(fmt.Sprintf("invalid enum value `%v` in FfiConverterBolt11InvoiceDescription.Write", value))
+	}
+}
+
+type FfiDestroyerBolt11InvoiceDescription struct{}
+
+func (_ FfiDestroyerBolt11InvoiceDescription) Destroy(value Bolt11InvoiceDescription) {
+	value.Destroy()
+}
+
 // The side of a [`BridgeRoutePair`] whose base units an amount is in.
 type BridgeAmountSide uint
 
@@ -34710,10 +34864,11 @@ type BridgeStatus uint
 
 const (
 	// The bridge was created, and the provider hasn't registered a payment
-	// yet. A payment over Lightning can take several minutes to register. A
-	// bridge from Cash App becomes `Expired` once it can no longer be paid.
-	// Other unpaid bridges stay `Created` after their `expires_at`, and a
-	// late deposit on another chain may still be accepted at a new price.
+	// yet. It stays `Created` after its `expires_at`, because a late payment
+	// may still be accepted at a new price. An unpaid Lightning bridge
+	// usually reads `Expired` about six and a half hours after its invoice
+	// expires, but it can stay `Created`: stop polling by then, taking the
+	// invoice's expiry from the BOLT11 in `info.deposit_address`.
 	BridgeStatusCreated BridgeStatus = 1
 	// The provider is processing the payment, from confirming the deposit to
 	// paying the recipient. `provider_status` gives the stage.
@@ -34727,7 +34882,11 @@ const (
 	BridgeStatusRefunded BridgeStatus = 5
 	// The bridge failed. `error_code` gives the reason.
 	BridgeStatusFailed BridgeStatus = 6
-	// The bridge can no longer be paid, and nobody paid it.
+	// The bridge can no longer be paid, and nobody paid it. An unpaid
+	// Lightning bridge usually reads `Expired` about six and a half hours
+	// after its invoice expires, but it can stay `Created`: stop polling by
+	// then, taking the invoice's expiry from the BOLT11 in
+	// `info.deposit_address`. Other unpaid bridges can stay `Created`.
 	BridgeStatusExpired BridgeStatus = 7
 )
 
@@ -34870,6 +35029,19 @@ func (e BuyBitcoinRequestCashApp) Destroy() {
 	FfiDestroyerUint64{}.Destroy(e.AmountSats)
 }
 
+// Mt Pelerin: Fiat purchase delivered over Lightning to the wallet's
+// Lightning address, which must be registered. Only available on
+// mainnet. The URL carries a signature by the wallet's identity key
+// that proves the wallet owns the address, so Mt Pelerin learns the
+// wallet's identity public key.
+type BuyBitcoinRequestMtPelerin struct {
+	Amount MtPelerinAmount
+}
+
+func (e BuyBitcoinRequestMtPelerin) Destroy() {
+	FfiDestroyerMtPelerinAmount{}.Destroy(e.Amount)
+}
+
 type FfiConverterBuyBitcoinRequest struct{}
 
 var FfiConverterBuyBitcoinRequestINSTANCE = FfiConverterBuyBitcoinRequest{}
@@ -34897,6 +35069,10 @@ func (FfiConverterBuyBitcoinRequest) Read(reader io.Reader) BuyBitcoinRequest {
 		return BuyBitcoinRequestCashApp{
 			FfiConverterUint64INSTANCE.Read(reader),
 		}
+	case 3:
+		return BuyBitcoinRequestMtPelerin{
+			FfiConverterMtPelerinAmountINSTANCE.Read(reader),
+		}
 	default:
 		panic(fmt.Sprintf("invalid enum value %v in FfiConverterBuyBitcoinRequest.Read()", id))
 	}
@@ -34911,6 +35087,9 @@ func (FfiConverterBuyBitcoinRequest) Write(writer io.Writer, value BuyBitcoinReq
 	case BuyBitcoinRequestCashApp:
 		writeInt32(writer, 2)
 		FfiConverterUint64INSTANCE.Write(writer, variant_value.AmountSats)
+	case BuyBitcoinRequestMtPelerin:
+		writeInt32(writer, 3)
+		FfiConverterMtPelerinAmountINSTANCE.Write(writer, variant_value.Amount)
 	default:
 		_ = variant_value
 		panic(fmt.Sprintf("invalid enum value `%v` in FfiConverterBuyBitcoinRequest.Write", value))
@@ -35470,10 +35649,11 @@ const (
 	ConversionFilterAmmRefundNeeded ConversionFilter = 1
 	// Orchestra orders that have not yet reached a terminal state.
 	ConversionFilterOrchestraPending ConversionFilter = 2
-	// Boltz reverse swaps that have not yet reached a terminal state. Lives on
-	// the Lightning leg (the hold-invoice pay), so it is selected via the
-	// [`StoragePaymentDetailsFilter::Lightning`] filter.
-	ConversionFilterBoltzPending ConversionFilter = 3
+	// AMM conversion legs that have not settled: `Pending` or
+	// `RefundNeeded`. Unlike the other filters it also lists nested
+	// payments, since a conversion's legs usually sit under the payment
+	// they serve.
+	ConversionFilterAmmUnsettled ConversionFilter = 3
 )
 
 type FfiConverterConversionFilter struct{}
@@ -35509,7 +35689,8 @@ func (_ FfiDestroyerConversionFilter) Destroy(value ConversionFilter) {
 // involves a swap or cross-chain bridge in addition to the on-Spark transfer.
 //
 // The variant identifies which provider handled the conversion:
-// - [`ConversionInfo::Amm`] for Spark token swaps via Flashnet AMM pools.
+// - [`ConversionInfo::Amm`] for Spark token swaps on Flashnet's AMM, placed
+// directly or through Flashnet Orchestra.
 // - [`ConversionInfo::Orchestra`] for cross-chain transfers via Flashnet
 // Orchestra, in either direction (Spark → external chain, or external
 // chain → Spark).
@@ -35518,7 +35699,8 @@ type ConversionInfo interface {
 	Destroy()
 }
 
-// AMM (Flashnet pool-based) conversion — Spark ↔ Spark token swaps.
+// AMM conversion between BTC and a token on Spark, placed directly with
+// Flashnet's pools or through Flashnet Orchestra.
 type ConversionInfoAmm struct {
 	PoolId           string
 	ConversionId     string
@@ -35591,9 +35773,6 @@ func (e ConversionInfoOrchestra) Destroy() {
 }
 
 // Boltz reverse swap: cross-chain conversion via Lightning hold invoice.
-//
-// The swap's secrets and lifecycle state live on the synced Boltz swap row
-// keyed by `swap_id`, which also drives cross-instance recovery.
 type ConversionInfoBoltz struct {
 	SwapId            string
 	Invoice           string
@@ -35784,7 +35963,8 @@ func (_ FfiDestroyerConversionInfo) Destroy(value ConversionInfo) {
 type ConversionProvider uint
 
 const (
-	// AMM (Flashnet pool) conversion between token and BTC on Spark
+	// AMM conversion between a token and BTC on Spark, on Flashnet's pools
+	// directly or through Flashnet Orchestra
 	ConversionProviderAmm ConversionProvider = 1
 	// Orchestra cross-chain conversion
 	ConversionProviderOrchestra ConversionProvider = 2
@@ -36418,6 +36598,82 @@ func (FfiConverterCrossChainAddressFamily) Write(writer io.Writer, value CrossCh
 type FfiDestroyerCrossChainAddressFamily struct{}
 
 func (_ FfiDestroyerCrossChainAddressFamily) Destroy(value CrossChainAddressFamily) {
+}
+
+// An amount requested by a cross-chain URI, in the unit the URI gives it.
+type CrossChainAmount interface {
+	Destroy()
+}
+
+// In the asset's base units, as EIP-681 gives it.
+type CrossChainAmountBaseUnits struct {
+	Amount u128
+}
+
+func (e CrossChainAmountBaseUnits) Destroy() {
+	FfiDestroyerTypeu128{}.Destroy(e.Amount)
+}
+
+// A decimal number of the asset itself (USDC, SOL), as the URI writes it:
+// `"5.50"`. Solana Pay and Tron URIs give it, as does an EVM URI's
+// `amount=`.
+type CrossChainAmountDecimal struct {
+	Amount string
+}
+
+func (e CrossChainAmountDecimal) Destroy() {
+	FfiDestroyerString{}.Destroy(e.Amount)
+}
+
+type FfiConverterCrossChainAmount struct{}
+
+var FfiConverterCrossChainAmountINSTANCE = FfiConverterCrossChainAmount{}
+
+func (c FfiConverterCrossChainAmount) Lift(rb RustBufferI) CrossChainAmount {
+	return LiftFromRustBuffer[CrossChainAmount](c, rb)
+}
+
+func (c FfiConverterCrossChainAmount) Lower(value CrossChainAmount) C.RustBuffer {
+	return LowerIntoRustBuffer[CrossChainAmount](c, value)
+}
+
+func (c FfiConverterCrossChainAmount) LowerExternal(value CrossChainAmount) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[CrossChainAmount](c, value))
+}
+func (FfiConverterCrossChainAmount) Read(reader io.Reader) CrossChainAmount {
+	id := readInt32(reader)
+	switch id {
+	case 1:
+		return CrossChainAmountBaseUnits{
+			FfiConverterTypeu128INSTANCE.Read(reader),
+		}
+	case 2:
+		return CrossChainAmountDecimal{
+			FfiConverterStringINSTANCE.Read(reader),
+		}
+	default:
+		panic(fmt.Sprintf("invalid enum value %v in FfiConverterCrossChainAmount.Read()", id))
+	}
+}
+
+func (FfiConverterCrossChainAmount) Write(writer io.Writer, value CrossChainAmount) {
+	switch variant_value := value.(type) {
+	case CrossChainAmountBaseUnits:
+		writeInt32(writer, 1)
+		FfiConverterTypeu128INSTANCE.Write(writer, variant_value.Amount)
+	case CrossChainAmountDecimal:
+		writeInt32(writer, 2)
+		FfiConverterStringINSTANCE.Write(writer, variant_value.Amount)
+	default:
+		_ = variant_value
+		panic(fmt.Sprintf("invalid enum value `%v` in FfiConverterCrossChainAmount.Write", value))
+	}
+}
+
+type FfiDestroyerCrossChainAmount struct{}
+
+func (_ FfiDestroyerCrossChainAmount) Destroy(value CrossChainAmount) {
+	value.Destroy()
 }
 
 // Which side of the transfer the request `amount` sizes: what leaves the
@@ -38247,6 +38503,86 @@ func (_ FfiDestroyerMoonpayDelivery) Destroy(value MoonpayDelivery) {
 	value.Destroy()
 }
 
+// One side of a Mt Pelerin purchase, to prefill. Mt Pelerin works out the
+// other side from its exchange rate and fees.
+type MtPelerinAmount interface {
+	Destroy()
+}
+
+// The sats Mt Pelerin sends to the wallet's Lightning address. Must be
+// non-zero.
+type MtPelerinAmountDestination struct {
+	AmountSats uint64
+}
+
+func (e MtPelerinAmountDestination) Destroy() {
+	FfiDestroyerUint64{}.Destroy(e.AmountSats)
+}
+
+// The fiat the user pays.
+type MtPelerinAmountSource struct {
+	Amount   uint64
+	Currency string
+}
+
+func (e MtPelerinAmountSource) Destroy() {
+	FfiDestroyerUint64{}.Destroy(e.Amount)
+	FfiDestroyerString{}.Destroy(e.Currency)
+}
+
+type FfiConverterMtPelerinAmount struct{}
+
+var FfiConverterMtPelerinAmountINSTANCE = FfiConverterMtPelerinAmount{}
+
+func (c FfiConverterMtPelerinAmount) Lift(rb RustBufferI) MtPelerinAmount {
+	return LiftFromRustBuffer[MtPelerinAmount](c, rb)
+}
+
+func (c FfiConverterMtPelerinAmount) Lower(value MtPelerinAmount) C.RustBuffer {
+	return LowerIntoRustBuffer[MtPelerinAmount](c, value)
+}
+
+func (c FfiConverterMtPelerinAmount) LowerExternal(value MtPelerinAmount) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[MtPelerinAmount](c, value))
+}
+func (FfiConverterMtPelerinAmount) Read(reader io.Reader) MtPelerinAmount {
+	id := readInt32(reader)
+	switch id {
+	case 1:
+		return MtPelerinAmountDestination{
+			FfiConverterUint64INSTANCE.Read(reader),
+		}
+	case 2:
+		return MtPelerinAmountSource{
+			FfiConverterUint64INSTANCE.Read(reader),
+			FfiConverterStringINSTANCE.Read(reader),
+		}
+	default:
+		panic(fmt.Sprintf("invalid enum value %v in FfiConverterMtPelerinAmount.Read()", id))
+	}
+}
+
+func (FfiConverterMtPelerinAmount) Write(writer io.Writer, value MtPelerinAmount) {
+	switch variant_value := value.(type) {
+	case MtPelerinAmountDestination:
+		writeInt32(writer, 1)
+		FfiConverterUint64INSTANCE.Write(writer, variant_value.AmountSats)
+	case MtPelerinAmountSource:
+		writeInt32(writer, 2)
+		FfiConverterUint64INSTANCE.Write(writer, variant_value.Amount)
+		FfiConverterStringINSTANCE.Write(writer, variant_value.Currency)
+	default:
+		_ = variant_value
+		panic(fmt.Sprintf("invalid enum value `%v` in FfiConverterMtPelerinAmount.Write", value))
+	}
+}
+
+type FfiDestroyerMtPelerinAmount struct{}
+
+func (_ FfiDestroyerMtPelerinAmount) Destroy(value MtPelerinAmount) {
+	value.Destroy()
+}
+
 // Controls whether `MySQL` migrations create database-enforced foreign keys.
 type MysqlForeignKeyMode uint
 
@@ -39684,7 +40020,10 @@ func (e PaymentRequestInput) Destroy() {
 }
 
 // Cross-chain send with a selected route from `get_cross_chain_routes()`.
-// Amount comes from `PrepareSendPaymentRequest.amount`, not here.
+// Amount comes from `PrepareSendPaymentRequest.amount`, or when that is
+// unset, from the route's `requested_amount`, which the SDK converts to
+// the asset paid with. The route must come from a listing for this
+// recipient, since its `requested_amount` is theirs.
 type PaymentRequestCrossChain struct {
 	Address          string
 	Route            CrossChainRoutePair
@@ -40550,7 +40889,7 @@ func (e ReceivePaymentMethodBitcoinAddress) Destroy() {
 }
 
 type ReceivePaymentMethodBolt11Invoice struct {
-	Description               string
+	Description               Bolt11InvoiceDescription
 	AmountSats                *uint64
 	ExpirySecs                *uint32
 	PaymentHash               *string
@@ -40559,7 +40898,7 @@ type ReceivePaymentMethodBolt11Invoice struct {
 }
 
 func (e ReceivePaymentMethodBolt11Invoice) Destroy() {
-	FfiDestroyerString{}.Destroy(e.Description)
+	FfiDestroyerBolt11InvoiceDescription{}.Destroy(e.Description)
 	FfiDestroyerOptionalUint64{}.Destroy(e.AmountSats)
 	FfiDestroyerOptionalUint32{}.Destroy(e.ExpirySecs)
 	FfiDestroyerOptionalString{}.Destroy(e.PaymentHash)
@@ -40621,7 +40960,7 @@ func (FfiConverterReceivePaymentMethod) Read(reader io.Reader) ReceivePaymentMet
 		}
 	case 4:
 		return ReceivePaymentMethodBolt11Invoice{
-			FfiConverterStringINSTANCE.Read(reader),
+			FfiConverterBolt11InvoiceDescriptionINSTANCE.Read(reader),
 			FfiConverterOptionalUint64INSTANCE.Read(reader),
 			FfiConverterOptionalUint32INSTANCE.Read(reader),
 			FfiConverterOptionalStringINSTANCE.Read(reader),
@@ -40659,7 +40998,7 @@ func (FfiConverterReceivePaymentMethod) Write(writer io.Writer, value ReceivePay
 		FfiConverterOptionalBoolINSTANCE.Write(writer, variant_value.NewAddress)
 	case ReceivePaymentMethodBolt11Invoice:
 		writeInt32(writer, 4)
-		FfiConverterStringINSTANCE.Write(writer, variant_value.Description)
+		FfiConverterBolt11InvoiceDescriptionINSTANCE.Write(writer, variant_value.Description)
 		FfiConverterOptionalUint64INSTANCE.Write(writer, variant_value.AmountSats)
 		FfiConverterOptionalUint32INSTANCE.Write(writer, variant_value.ExpirySecs)
 		FfiConverterOptionalStringINSTANCE.Write(writer, variant_value.PaymentHash)
@@ -41000,6 +41339,7 @@ var ErrSdkErrorSparkError = fmt.Errorf("SdkErrorSparkError")
 var ErrSdkErrorInsufficientFunds = fmt.Errorf("SdkErrorInsufficientFunds")
 var ErrSdkErrorInvalidUuid = fmt.Errorf("SdkErrorInvalidUuid")
 var ErrSdkErrorInvalidInput = fmt.Errorf("SdkErrorInvalidInput")
+var ErrSdkErrorConversionAmountOutOfRange = fmt.Errorf("SdkErrorConversionAmountOutOfRange")
 var ErrSdkErrorCrossChainAmountOutOfRange = fmt.Errorf("SdkErrorCrossChainAmountOutOfRange")
 var ErrSdkErrorCrossChainRouteUnavailable = fmt.Errorf("SdkErrorCrossChainRouteUnavailable")
 var ErrSdkErrorCrossChainDisabled = fmt.Errorf("SdkErrorCrossChainDisabled")
@@ -41132,6 +41472,67 @@ func (err SdkErrorInvalidInput) Error() string {
 
 func (self SdkErrorInvalidInput) Is(target error) bool {
 	return target == ErrSdkErrorInvalidInput
+}
+
+// A token conversion's amount is outside what the conversion provider
+// accepts, or the balance it converts from is below the minimum.
+//
+// The message starts with "Conversion amount is below the minimum" or
+// "Conversion amount is above the maximum", for bindings that only see
+// the text.
+type SdkErrorConversionAmountOutOfRange struct {
+	Reason      string
+	TooSmall    bool
+	BoundAmount *u128
+	DocsUrl     string
+}
+
+// A token conversion's amount is outside what the conversion provider
+// accepts, or the balance it converts from is below the minimum.
+//
+// The message starts with "Conversion amount is below the minimum" or
+// "Conversion amount is above the maximum", for bindings that only see
+// the text.
+func NewSdkErrorConversionAmountOutOfRange(
+	reason string,
+	tooSmall bool,
+	boundAmount *u128,
+	docsUrl string,
+) *SdkError {
+	return &SdkError{err: &SdkErrorConversionAmountOutOfRange{
+		Reason:      reason,
+		TooSmall:    tooSmall,
+		BoundAmount: boundAmount,
+		DocsUrl:     docsUrl}}
+}
+
+func (e SdkErrorConversionAmountOutOfRange) destroy() {
+	FfiDestroyerString{}.Destroy(e.Reason)
+	FfiDestroyerBool{}.Destroy(e.TooSmall)
+	FfiDestroyerOptionalTypeu128{}.Destroy(e.BoundAmount)
+	FfiDestroyerString{}.Destroy(e.DocsUrl)
+}
+
+func (err SdkErrorConversionAmountOutOfRange) Error() string {
+	return fmt.Sprint("ConversionAmountOutOfRange",
+		": ",
+
+		"Reason=",
+		err.Reason,
+		", ",
+		"TooSmall=",
+		err.TooSmall,
+		", ",
+		"BoundAmount=",
+		err.BoundAmount,
+		", ",
+		"DocsUrl=",
+		err.DocsUrl,
+	)
+}
+
+func (self SdkErrorConversionAmountOutOfRange) Is(target error) bool {
+	return target == ErrSdkErrorConversionAmountOutOfRange
 }
 
 // A cross-chain provider rejected the amount as outside what it accepts
@@ -41853,6 +42254,13 @@ func (c FfiConverterSdkError) Read(reader io.Reader) *SdkError {
 			Field0: FfiConverterStringINSTANCE.Read(reader),
 		}}
 	case 5:
+		return &SdkError{&SdkErrorConversionAmountOutOfRange{
+			Reason:      FfiConverterStringINSTANCE.Read(reader),
+			TooSmall:    FfiConverterBoolINSTANCE.Read(reader),
+			BoundAmount: FfiConverterOptionalTypeu128INSTANCE.Read(reader),
+			DocsUrl:     FfiConverterStringINSTANCE.Read(reader),
+		}}
+	case 6:
 		return &SdkError{&SdkErrorCrossChainAmountOutOfRange{
 			Reason:        FfiConverterStringINSTANCE.Read(reader),
 			TooSmall:      FfiConverterBoolINSTANCE.Read(reader),
@@ -41860,29 +42268,29 @@ func (c FfiConverterSdkError) Read(reader io.Reader) *SdkError {
 			BoundUsdCents: FfiConverterOptionalUint64INSTANCE.Read(reader),
 			DocsUrl:       FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 6:
+	case 7:
 		return &SdkError{&SdkErrorCrossChainRouteUnavailable{
 			Reason:    FfiConverterStringINSTANCE.Read(reader),
 			Temporary: FfiConverterBoolINSTANCE.Read(reader),
 			DocsUrl:   FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 7:
+	case 8:
 		return &SdkError{&SdkErrorCrossChainDisabled{
 			DocsUrl: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 8:
+	case 9:
 		return &SdkError{&SdkErrorNetworkError{
 			Field0: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 9:
+	case 10:
 		return &SdkError{&SdkErrorStorageError{
 			Field0: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 10:
+	case 11:
 		return &SdkError{&SdkErrorChainServiceError{
 			Field0: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 11:
+	case 12:
 		return &SdkError{&SdkErrorMaxDepositClaimFeeExceeded{
 			Tx:              FfiConverterStringINSTANCE.Read(reader),
 			Vout:            FfiConverterUint32INSTANCE.Read(reader),
@@ -41890,53 +42298,53 @@ func (c FfiConverterSdkError) Read(reader io.Reader) *SdkError {
 			RequiredFeeSats: FfiConverterUint64INSTANCE.Read(reader),
 			DocsUrl:         FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 12:
+	case 13:
 		return &SdkError{&SdkErrorMissingUtxo{
 			Tx:   FfiConverterStringINSTANCE.Read(reader),
 			Vout: FfiConverterUint32INSTANCE.Read(reader),
 		}}
-	case 13:
+	case 14:
 		return &SdkError{&SdkErrorDepositTooSmall{
 			Tx:      FfiConverterStringINSTANCE.Read(reader),
 			Vout:    FfiConverterUint32INSTANCE.Read(reader),
 			DocsUrl: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 14:
+	case 15:
 		return &SdkError{&SdkErrorDepositClaimInProgress{
 			Tx:      FfiConverterStringINSTANCE.Read(reader),
 			Vout:    FfiConverterUint32INSTANCE.Read(reader),
 			DocsUrl: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 15:
+	case 16:
 		return &SdkError{&SdkErrorRefundReplacementFeeTooLow{
 			PendingFeeSats:  FfiConverterUint64INSTANCE.Read(reader),
 			RequiredFeeSats: FfiConverterUint64INSTANCE.Read(reader),
 			DocsUrl:         FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 16:
+	case 17:
 		return &SdkError{&SdkErrorLnurlError{
 			Field0: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 17:
+	case 18:
 		return &SdkError{&SdkErrorSigner{
 			Field0: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 18:
-		return &SdkError{&SdkErrorOptimizationAlreadyRunning{}}
 	case 19:
-		return &SdkError{&SdkErrorOptimizationCancelled{}}
+		return &SdkError{&SdkErrorOptimizationAlreadyRunning{}}
 	case 20:
+		return &SdkError{&SdkErrorOptimizationCancelled{}}
+	case 21:
 		return &SdkError{&SdkErrorInsufficientCpfpFunds{
 			RequiredSats: FfiConverterUint64INSTANCE.Read(reader),
 			DocsUrl:      FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 21:
+	case 22:
 		return &SdkError{&SdkErrorTokenAllowance{
 			Reason:  FfiConverterTokenAllowanceErrorReasonINSTANCE.Read(reader),
 			Details: FfiConverterStringINSTANCE.Read(reader),
 			DocsUrl: FfiConverterStringINSTANCE.Read(reader),
 		}}
-	case 22:
+	case 23:
 		return &SdkError{&SdkErrorGeneric{
 			Field0: FfiConverterStringINSTANCE.Read(reader),
 		}}
@@ -41959,77 +42367,83 @@ func (c FfiConverterSdkError) Write(writer io.Writer, value *SdkError) {
 	case *SdkErrorInvalidInput:
 		writeInt32(writer, 4)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
-	case *SdkErrorCrossChainAmountOutOfRange:
+	case *SdkErrorConversionAmountOutOfRange:
 		writeInt32(writer, 5)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Reason)
+		FfiConverterBoolINSTANCE.Write(writer, variantValue.TooSmall)
+		FfiConverterOptionalTypeu128INSTANCE.Write(writer, variantValue.BoundAmount)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
+	case *SdkErrorCrossChainAmountOutOfRange:
+		writeInt32(writer, 6)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Reason)
 		FfiConverterBoolINSTANCE.Write(writer, variantValue.TooSmall)
 		FfiConverterOptionalTypeu128INSTANCE.Write(writer, variantValue.BoundAmount)
 		FfiConverterOptionalUint64INSTANCE.Write(writer, variantValue.BoundUsdCents)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
 	case *SdkErrorCrossChainRouteUnavailable:
-		writeInt32(writer, 6)
+		writeInt32(writer, 7)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Reason)
 		FfiConverterBoolINSTANCE.Write(writer, variantValue.Temporary)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
 	case *SdkErrorCrossChainDisabled:
-		writeInt32(writer, 7)
+		writeInt32(writer, 8)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
 	case *SdkErrorNetworkError:
-		writeInt32(writer, 8)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
-	case *SdkErrorStorageError:
 		writeInt32(writer, 9)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
-	case *SdkErrorChainServiceError:
+	case *SdkErrorStorageError:
 		writeInt32(writer, 10)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
-	case *SdkErrorMaxDepositClaimFeeExceeded:
+	case *SdkErrorChainServiceError:
 		writeInt32(writer, 11)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
+	case *SdkErrorMaxDepositClaimFeeExceeded:
+		writeInt32(writer, 12)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Tx)
 		FfiConverterUint32INSTANCE.Write(writer, variantValue.Vout)
 		FfiConverterOptionalUint64INSTANCE.Write(writer, variantValue.MaxFeeSats)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.RequiredFeeSats)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
 	case *SdkErrorMissingUtxo:
-		writeInt32(writer, 12)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Tx)
-		FfiConverterUint32INSTANCE.Write(writer, variantValue.Vout)
-	case *SdkErrorDepositTooSmall:
 		writeInt32(writer, 13)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Tx)
 		FfiConverterUint32INSTANCE.Write(writer, variantValue.Vout)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
-	case *SdkErrorDepositClaimInProgress:
+	case *SdkErrorDepositTooSmall:
 		writeInt32(writer, 14)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Tx)
 		FfiConverterUint32INSTANCE.Write(writer, variantValue.Vout)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
-	case *SdkErrorRefundReplacementFeeTooLow:
+	case *SdkErrorDepositClaimInProgress:
 		writeInt32(writer, 15)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Tx)
+		FfiConverterUint32INSTANCE.Write(writer, variantValue.Vout)
+		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
+	case *SdkErrorRefundReplacementFeeTooLow:
+		writeInt32(writer, 16)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.PendingFeeSats)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.RequiredFeeSats)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
 	case *SdkErrorLnurlError:
-		writeInt32(writer, 16)
-		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
-	case *SdkErrorSigner:
 		writeInt32(writer, 17)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
-	case *SdkErrorOptimizationAlreadyRunning:
+	case *SdkErrorSigner:
 		writeInt32(writer, 18)
-	case *SdkErrorOptimizationCancelled:
+		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
+	case *SdkErrorOptimizationAlreadyRunning:
 		writeInt32(writer, 19)
-	case *SdkErrorInsufficientCpfpFunds:
+	case *SdkErrorOptimizationCancelled:
 		writeInt32(writer, 20)
+	case *SdkErrorInsufficientCpfpFunds:
+		writeInt32(writer, 21)
 		FfiConverterUint64INSTANCE.Write(writer, variantValue.RequiredSats)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
 	case *SdkErrorTokenAllowance:
-		writeInt32(writer, 21)
+		writeInt32(writer, 22)
 		FfiConverterTokenAllowanceErrorReasonINSTANCE.Write(writer, variantValue.Reason)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Details)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.DocsUrl)
 	case *SdkErrorGeneric:
-		writeInt32(writer, 22)
+		writeInt32(writer, 23)
 		FfiConverterStringINSTANCE.Write(writer, variantValue.Field0)
 	default:
 		_ = variantValue
@@ -42048,6 +42462,8 @@ func (_ FfiDestroyerSdkError) Destroy(value *SdkError) {
 	case SdkErrorInvalidUuid:
 		variantValue.destroy()
 	case SdkErrorInvalidInput:
+		variantValue.destroy()
+	case SdkErrorConversionAmountOutOfRange:
 		variantValue.destroy()
 	case SdkErrorCrossChainAmountOutOfRange:
 		variantValue.destroy()
@@ -47920,6 +48336,47 @@ func (_ FfiDestroyerOptionalCpfpFundingStrategy) Destroy(value *CpfpFundingStrat
 	}
 }
 
+type FfiConverterOptionalCrossChainAmount struct{}
+
+var FfiConverterOptionalCrossChainAmountINSTANCE = FfiConverterOptionalCrossChainAmount{}
+
+func (c FfiConverterOptionalCrossChainAmount) Lift(rb RustBufferI) *CrossChainAmount {
+	return LiftFromRustBuffer[*CrossChainAmount](c, rb)
+}
+
+func (_ FfiConverterOptionalCrossChainAmount) Read(reader io.Reader) *CrossChainAmount {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := FfiConverterCrossChainAmountINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c FfiConverterOptionalCrossChainAmount) Lower(value *CrossChainAmount) C.RustBuffer {
+	return LowerIntoRustBuffer[*CrossChainAmount](c, value)
+}
+
+func (c FfiConverterOptionalCrossChainAmount) LowerExternal(value *CrossChainAmount) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[*CrossChainAmount](c, value))
+}
+
+func (_ FfiConverterOptionalCrossChainAmount) Write(writer io.Writer, value *CrossChainAmount) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		FfiConverterCrossChainAmountINSTANCE.Write(writer, *value)
+	}
+}
+
+type FfiDestroyerOptionalCrossChainAmount struct{}
+
+func (_ FfiDestroyerOptionalCrossChainAmount) Destroy(value *CrossChainAmount) {
+	if value != nil {
+		FfiDestroyerCrossChainAmount{}.Destroy(*value)
+	}
+}
+
 type FfiConverterOptionalCrossChainFeeMode struct{}
 
 var FfiConverterOptionalCrossChainFeeModeINSTANCE = FfiConverterOptionalCrossChainFeeMode{}
@@ -48778,6 +49235,47 @@ type FfiDestroyerOptionalSequenceExternalInputParser struct{}
 func (_ FfiDestroyerOptionalSequenceExternalInputParser) Destroy(value *[]ExternalInputParser) {
 	if value != nil {
 		FfiDestroyerSequenceExternalInputParser{}.Destroy(*value)
+	}
+}
+
+type FfiConverterOptionalSequenceConversionStatus struct{}
+
+var FfiConverterOptionalSequenceConversionStatusINSTANCE = FfiConverterOptionalSequenceConversionStatus{}
+
+func (c FfiConverterOptionalSequenceConversionStatus) Lift(rb RustBufferI) *[]ConversionStatus {
+	return LiftFromRustBuffer[*[]ConversionStatus](c, rb)
+}
+
+func (_ FfiConverterOptionalSequenceConversionStatus) Read(reader io.Reader) *[]ConversionStatus {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := FfiConverterSequenceConversionStatusINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c FfiConverterOptionalSequenceConversionStatus) Lower(value *[]ConversionStatus) C.RustBuffer {
+	return LowerIntoRustBuffer[*[]ConversionStatus](c, value)
+}
+
+func (c FfiConverterOptionalSequenceConversionStatus) LowerExternal(value *[]ConversionStatus) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[*[]ConversionStatus](c, value))
+}
+
+func (_ FfiConverterOptionalSequenceConversionStatus) Write(writer io.Writer, value *[]ConversionStatus) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		FfiConverterSequenceConversionStatusINSTANCE.Write(writer, *value)
+	}
+}
+
+type FfiDestroyerOptionalSequenceConversionStatus struct{}
+
+func (_ FfiDestroyerOptionalSequenceConversionStatus) Destroy(value *[]ConversionStatus) {
+	if value != nil {
+		FfiDestroyerSequenceConversionStatus{}.Destroy(*value)
 	}
 }
 
@@ -51747,6 +52245,53 @@ func (FfiDestroyerSequenceWebhook) Destroy(sequence []Webhook) {
 	}
 }
 
+type FfiConverterSequenceConversionStatus struct{}
+
+var FfiConverterSequenceConversionStatusINSTANCE = FfiConverterSequenceConversionStatus{}
+
+func (c FfiConverterSequenceConversionStatus) Lift(rb RustBufferI) []ConversionStatus {
+	return LiftFromRustBuffer[[]ConversionStatus](c, rb)
+}
+
+func (c FfiConverterSequenceConversionStatus) Read(reader io.Reader) []ConversionStatus {
+	length := readInt32(reader)
+	if length == 0 {
+		return nil
+	}
+	result := make([]ConversionStatus, 0, length)
+	for i := int32(0); i < length; i++ {
+		result = append(result, FfiConverterConversionStatusINSTANCE.Read(reader))
+	}
+	return result
+}
+
+func (c FfiConverterSequenceConversionStatus) Lower(value []ConversionStatus) C.RustBuffer {
+	return LowerIntoRustBuffer[[]ConversionStatus](c, value)
+}
+
+func (c FfiConverterSequenceConversionStatus) LowerExternal(value []ConversionStatus) ExternalCRustBuffer {
+	return RustBufferFromC(LowerIntoRustBuffer[[]ConversionStatus](c, value))
+}
+
+func (c FfiConverterSequenceConversionStatus) Write(writer io.Writer, value []ConversionStatus) {
+	if len(value) > math.MaxInt32 {
+		panic("[]ConversionStatus is too large to fit into Int32")
+	}
+
+	writeInt32(writer, int32(len(value)))
+	for _, item := range value {
+		FfiConverterConversionStatusINSTANCE.Write(writer, item)
+	}
+}
+
+type FfiDestroyerSequenceConversionStatus struct{}
+
+func (FfiDestroyerSequenceConversionStatus) Destroy(sequence []ConversionStatus) {
+	for _, value := range sequence {
+		FfiDestroyerConversionStatus{}.Destroy(value)
+	}
+}
+
 type FfiConverterSequenceCpfpInput struct{}
 
 var FfiConverterSequenceCpfpInputINSTANCE = FfiConverterSequenceCpfpInput{}
@@ -52802,6 +53347,9 @@ func DefaultStorage(storageDir string) *StorageBackend {
 //
 // This function queries the Spark status API and returns the worst status
 // across the Spark Operators and SSP services.
+//
+// Returns an error when the status service cannot be reached or answers with
+// an error. This means the status is unknown, not that Spark is down.
 func GetSparkStatus(request GetSparkStatusRequest) (SparkStatus, error) {
 	res, err := uniffiRustCallAsync[SdkError](
 		FfiConverterSdkErrorINSTANCE,
@@ -52834,6 +53382,9 @@ func GetSparkStatus(request GetSparkStatusRequest) (SparkStatus, error) {
 	return res, err
 }
 
+// Sets up the SDK's logging: a log file in `log_dir`, an `app_logger` that
+// receives each entry, and `log_filter` in `RUST_LOG` syntax. Calling it again
+// replaces all three.
 func InitLogging(logDir *string, appLogger *Logger, logFilter *string) error {
 	_, _uniffiErr := rustCallWithError[SdkError](FfiConverterSdkError{}, func(_uniffiStatus *C.RustCallStatus) bool {
 		C.uniffi_breez_sdk_spark_fn_func_init_logging(FfiConverterOptionalStringINSTANCE.Lower(logDir), FfiConverterOptionalCallbackInterfaceLoggerINSTANCE.Lower(appLogger), FfiConverterOptionalStringINSTANCE.Lower(logFilter), _uniffiStatus)
